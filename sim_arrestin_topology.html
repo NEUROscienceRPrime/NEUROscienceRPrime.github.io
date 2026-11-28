@@ -586,7 +586,7 @@
           <span id="phaseBadge" style="color:var(--orange);">PHASE: DEEP Ω-PIT (N-BAR + DYNAMIN COLLAR)</span>
         </div>
         <div class="canvas-box">
-          <canvas id="membraneCanvas" class="sim-canvas" height="335"></canvas>
+          <canvas id="membraneCanvas" class="sim-canvas" data-h="340" style="height:340px;"></canvas>
         </div>
         <div class="legend-strip">
           <span class="leg"><i style="background:#00e5ff"></i>Elliptic Plasma Membrane / Bud Cap ($K &gt; 0$)</span>
@@ -604,7 +604,7 @@
             <span id="odeBadge" style="color:var(--lime);">2,000× FILTER</span>
           </div>
           <div class="canvas-box">
-            <canvas id="odeCanvas" class="sim-canvas" height="235"></canvas>
+            <canvas id="odeCanvas" class="sim-canvas" data-h="240" style="height:240px;"></canvas>
           </div>
           <div class="legend-strip">
             <span class="leg"><i style="background:#00e5ff"></i>$G_{\beta\gamma}(t)$ Overshoot Sensor</span>
@@ -620,7 +620,7 @@
             <span style="color:var(--cyan);">ART. 07 CONTRAST</span>
           </div>
           <div class="canvas-box">
-            <canvas id="topoCanvas" class="sim-canvas" height="235"></canvas>
+            <canvas id="topoCanvas" class="sim-canvas" data-h="240" style="height:240px;"></canvas>
           </div>
           <div class="legend-strip">
             <span class="leg"><i style="background:#00e5ff"></i>$\int_{\text{pit}} K\,dA/\pi \to +4$</span>
@@ -639,10 +639,10 @@
         </div>
         <div class="dual-grid">
           <div class="canvas-box">
-            <canvas id="fptHistCanvas" class="sim-canvas" height="240"></canvas>
+            <canvas id="fptHistCanvas" class="sim-canvas" data-h="240" style="height:240px;"></canvas>
           </div>
           <div class="canvas-box">
-            <canvas id="crossoverCanvas" class="sim-canvas" height="240"></canvas>
+            <canvas id="crossoverCanvas" class="sim-canvas" data-h="240" style="height:240px;"></canvas>
           </div>
         </div>
         <table class="data-table" id="mleTable">
@@ -1048,16 +1048,20 @@
   }
 
   // =========================================================================
-  // CANVAS HELPERS
+  // CANVAS HELPERS (Uses immutable data-h so HiDPI DPR never mutates height!)
   // =========================================================================
   function prepCanvas(canvas) {
     const rect = canvas.parentElement.getBoundingClientRect();
-    const w = Math.max(260, Math.round(rect.width));
-    const h = canvas.getAttribute('height') ? parseInt(canvas.getAttribute('height'), 10) : 240;
+    const w = Math.max(280, Math.round(rect.width || canvas.parentElement.clientWidth || 640));
+    const h = parseInt(canvas.dataset.h || '240', 10);
     const dpr = Math.min(2, window.devicePixelRatio || 1);
-    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
+    const targetW = Math.round(w * dpr);
+    const targetH = Math.round(h * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+      canvas.style.width = '100%';
+      canvas.style.height = h + 'px';
     }
     const ctx = canvas.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1078,9 +1082,10 @@
     for (let x = 28; x < w; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
     for (let y = 28; y < h; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
 
-    const cx = w * 0.42;
-    const memY = h * 0.27;
-    const pxPerNm = Math.min(1.65, (h * 0.56) / 115.0);
+    const showHud = w >= 720;
+    const cx = showHud ? Math.max(190, (w - 265) * 0.44) : w * 0.50;
+    const memY = 76;
+    const pxPerNm = Math.min(1.42, (h - 130) / 148.0);
 
     // Extracellular vs Cytoplasmic labels
     ctx.font = '600 10px "IBM Plex Mono", monospace';
@@ -1299,37 +1304,40 @@
       ctx.fillText(`1-Surgery Complete · ΔE_topo = ${geo.deltaEtopoKbt.toFixed(1)} k_BT`, cx + R + 16, vesY + 12);
     }
 
-    // RIGHT-SIDE ON-CANVAS TOPOLOGICAL INVARIANT HUD BOX
-    const bx = w - 252, by = 14, bw = 238, bh = 162;
-    ctx.fillStyle = 'rgba(7,8,12,0.88)';
-    ctx.strokeStyle = 'rgba(255,255,255,0.14)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.roundRect(bx, by, bw, bh, 8);
-    ctx.fill();
-    ctx.stroke();
+    // RIGHT-SIDE ON-CANVAS TOPOLOGICAL INVARIANT HUD BOX (hidden on narrow widths to prevent overlap)
+    if (showHud) {
+      const bx = w - 252, by = 14, bw = 238, bh = 162;
+      ctx.fillStyle = 'rgba(7,8,12,0.90)';
+      ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      if (typeof ctx.roundRect === 'function') ctx.roundRect(bx, by, bw, bh, 8);
+      else ctx.rect(bx, by, bw, bh);
+      ctx.fill();
+      ctx.stroke();
 
-    ctx.font = '700 10px "IBM Plex Mono", monospace';
-    ctx.fillStyle = '#c8ff00';
-    ctx.fillText('TOPOLOGICAL INVARIANT MONITOR', bx + 12, by + 20);
+      ctx.font = '700 10px "IBM Plex Mono", monospace';
+      ctx.fillStyle = '#c8ff00';
+      ctx.fillText('TOPOLOGICAL INVARIANT MONITOR', bx + 12, by + 20);
 
-    const hudLines = [
-      ['Outer Σ_neuron:', 'S²  (χ ≡ 2, g ≡ 0)', '#00e5ff'],
-      ['∫_soma K dA:', '+4.000 π', '#00e5ff'],
-      ['∫_pit  K dA:', `+${geo.gbPitOverPi.toFixed(3)} π  (K > 0)`, '#c8ff00'],
-      ['∫_neck K dA:', `${geo.gbNeckOverPi.toFixed(3)} π  (K < 0)`, '#ff4810'],
-      ['Total Σ_neuron:', '4.000 π (1.0000×4π)', '#ffffff'],
-      ['Complex (χ, b₀):', geo.scissed ? `(4+${ST.nVes*2}, ${2+ST.nVes})` : `(2+${ST.nVes*2}, ${1+ST.nVes})`, '#9b88ff'],
-      ['ΔE_topo (4πκ̄):', geo.scissed ? `${geo.deltaEtopoKbt.toFixed(1)} k_BT` : '0.0 (κ̄ cancels)', '#ff6b35']
-    ];
-    ctx.font = '500 10.5px "IBM Plex Mono", monospace';
-    hudLines.forEach((row, idx) => {
-      const yy = by + 40 + idx * 18;
-      ctx.fillStyle = '#8b8982';
-      ctx.fillText(row[0], bx + 12, yy);
-      ctx.fillStyle = row[2];
-      ctx.fillText(row[1], bx + 112, yy);
-    });
+      const hudLines = [
+        ['Outer Σ_neuron:', 'S²  (χ ≡ 2, g ≡ 0)', '#00e5ff'],
+        ['∫_soma K dA:', '+4.000 π', '#00e5ff'],
+        ['∫_pit  K dA:', `+${geo.gbPitOverPi.toFixed(3)} π  (K > 0)`, '#c8ff00'],
+        ['∫_neck K dA:', `${geo.gbNeckOverPi.toFixed(3)} π  (K < 0)`, '#ff4810'],
+        ['Total Σ_neuron:', '4.000 π (1.0000×4π)', '#ffffff'],
+        ['Complex (χ, b₀):', geo.scissed ? `(4+${ST.nVes*2}, ${2+ST.nVes})` : `(2+${ST.nVes*2}, ${1+ST.nVes})`, '#9b88ff'],
+        ['ΔE_topo (4πκ̄):', geo.scissed ? `${geo.deltaEtopoKbt.toFixed(1)} k_BT` : '0.0 (κ̄ cancels)', '#ff6b35']
+      ];
+      ctx.font = '500 10.5px "IBM Plex Mono", monospace';
+      hudLines.forEach((row, idx) => {
+        const yy = by + 40 + idx * 18;
+        ctx.fillStyle = '#8b8982';
+        ctx.fillText(row[0], bx + 12, yy);
+        ctx.fillStyle = row[2];
+        ctx.fillText(row[1], bx + 112, yy);
+      });
+    }
   }
 
   // =========================================================================
