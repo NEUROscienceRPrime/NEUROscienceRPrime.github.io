@@ -236,6 +236,14 @@
       "url": "./naloxone_sim.html",
       "scale": "10^-8 m (Orthosteric GPCR Binding Pocket)",
       "proves": "Cheng-Prusoff competitive occupancy (Naloxone Kd ~1.5 nM vs Morphine ~4 nM), N-allyl steric lockout of TM6 activation, and why repeat EMS dosing is required when naloxone's 60-90 min t_1/2 wears off before fentanyl."
+    },
+    {
+      "id": "sim10",
+      "code": "Sim 10",
+      "title": "β-ARRESTIN2 RECRUITER, K < 0 HYPERBOLIC NECK & TOPOLOGICAL SURGERY LAB",
+      "url": "./sim_arrestin_topology.html",
+      "scale": "10^-8 m (Membrane Differential Geometry, 1-Surgery Topology & FPT)",
+      "proves": "GRK2 Gbg overshoot coincidence detection & m=5 phosphorylation kinetic proofreading (0.04% 5s burst vs 79.8% 180s overshoot), mandatory K < 0 hyperbolic constriction neck (integral_neck K dA -> -4*pi), Jordan-Brouwer neuron boundary invariance (chi(Sigma_neuron) === 2) alongside 1-surgery Delta chi_total = +2 unlocking Delta E_topo = +4*pi*kappa_bar, and exact Gillespie+MLE proof that physiological internalization time is non-exponential Gamma/Erlang (CV = 0.370, Delta AIC = -19,324 vs Exp) except at high-tension Kramers crossover (Xi >= 8.93), uphill biased agonists (kp/kdp <= 0.70), or bulk heterogeneity masking."
     }
   ],
   "circuits": {
@@ -328,6 +336,12 @@
       "name": "Cocaethylene Cardiac hERG Block & Methadone PK Mismatch (Article 08 & Sim 04)",
       "formula": "Cocaethylene: ~3x hERG IKr block, t_1/2 ~2h vs 1h, 18–25x sudden cardiac death risk; Methadone: 8–59h elimination t_1/2 vs 4–8h analgesia (+3.86x overdose HR with benzodiazepines)",
       "meaning": "Hepatic cocaine+ethanol transesterification spares SERT while blocking ventricular hERG repolarization (M-cell EADs/Torsades); redosing methadone by 4-8h pain relief stacks plasma levels fatally across Days 2-4."
+    },
+    {
+      "id": "arrestin_surgery_fpt",
+      "name": "β-Arrestin2 K < 0 Neck Gauss–Bonnet Mirror, 1-Surgery +4πκ̄ & Exact FPT Crossover (Sim 10)",
+      "formula": "int_pit K dA = +2*pi*(1-cos theta) -> +4*pi, int_neck K dA = -2*pi*(1-cos theta) -> -4*pi; chi(Sigma_neuron) === 2 while Delta chi_total = +2 => Delta E_topo = +4*pi*kappa_bar; CV(Xi, N_eff) = sqrt(1/N_eff + Xi^2)/(1 + Xi)",
+      "meaning": "Pre-scission invagination forces an exact -4*pi hyperbolic K < 0 neck while kappa_bar cancels; Dynamin 1-surgery preserves chi(Sigma_neuron) = 2 while unlocking +4*pi*kappa_bar (-201 k_BT at kappa_bar/kappa = -0.8). Physiological internalization is strictly non-exponential Gamma/Erlang (CV = 0.370) unless Xi >= 8.93, uphill biased agonist (kp/kdp <= 0.70), or heterogeneity masking (sigma_ln >= 0.70)."
     }
   ]
 }

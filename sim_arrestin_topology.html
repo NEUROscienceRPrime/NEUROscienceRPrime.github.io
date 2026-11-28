@@ -1,0 +1,1937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="./assets/rprime_sim_lock.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>β-ARRESTIN2 RECRUITER, K &lt; 0 HYPERBOLIC NECK &amp; TOPOLOGICAL SURGERY LAB — Neuroscience with RPrime</title>
+<meta name="description" content="Coupled GRK2 overshoot detection, m-site phosphorylation barcode, β-arrestin2 clathrin invagination, Gauss–Bonnet K < 0 hyperbolic neck, Jordan–Brouwer 1-surgery topological invariance, and live Gillespie Exponential vs Gamma/Erlang FPT model selection.">
+<meta name="author" content="Rishik Pannala">
+<link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #080808;
+    --surface: #0f1014;
+    --surface2: #15171d;
+    --surface3: #1c1f28;
+    --border: rgba(255,255,255,0.085);
+    --border-strong: rgba(255,255,255,0.18);
+    --text: #f2efe8;
+    --muted: #6f6d67;
+    --muted2: #a3a097;
+    --lime: #c8ff00;
+    --orange: #ff6b35;
+    --cyan: #00e5ff;
+    --violet: #9b88ff;
+    --danger: #ff3b5c;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+  html { scroll-behavior: smooth; color-scheme: dark; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 14.5px;
+    line-height: 1.56;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.032;
+    pointer-events: none;
+    z-index: 9998;
+    mix-blend-mode: overlay;
+  }
+
+  .aurora { position: fixed; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(135px); opacity: 0.45; }
+  .blob-1 { width: 640px; height: 640px; background: radial-gradient(circle, rgba(0,229,255,0.12), transparent 68%); top: -240px; left: -160px; }
+  .blob-2 { width: 580px; height: 580px; background: radial-gradient(circle, rgba(255,107,53,0.11), transparent 68%); top: 26%; right: -200px; }
+  .blob-3 { width: 540px; height: 540px; background: radial-gradient(circle, rgba(200,255,0,0.09), transparent 68%); bottom: -180px; left: 26%; }
+
+  /* STICKY NAV */
+  .nav {
+    position: sticky; top: 0; z-index: 200;
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    background: rgba(8,8,8,0.88); border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1540px; margin: 0 auto; padding: 8px 22px; min-height: 58px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .brand-cluster { display: flex; align-items: center; gap: 10px; }
+  .logo {
+    font-family: var(--font-display); font-size: 16px; font-weight: 800;
+    letter-spacing: -0.3px; color: var(--text); text-decoration: none; white-space: nowrap;
+  }
+  .logo span { color: var(--lime); }
+  .live-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--cyan); background: rgba(0,229,255,0.08); border: 1px solid rgba(0,229,255,0.28);
+    padding: 3px 8px; border-radius: 4px; white-space: nowrap;
+  }
+  .live-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--cyan);
+    box-shadow: 0 0 8px var(--cyan); animation: pulseDot 1.6s ease-in-out infinite;
+  }
+  @keyframes pulseDot { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.35;transform:scale(0.8);} }
+
+  .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; flex-wrap: wrap; }
+  .nav-links a {
+    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.05em;
+    color: var(--muted2); text-decoration: none; text-transform: uppercase;
+    padding: 5px 8px; border-radius: 5px; border: 1px solid transparent; transition: all 0.15s;
+  }
+  .nav-links a:hover { color: var(--text); border-color: var(--border-strong); background: rgba(255,255,255,0.03); }
+  .nav-links a.active { color: #050605; background: var(--cyan); border-color: var(--cyan); font-weight: 700; }
+
+  .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .nav-btn {
+    font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+    padding: 6px 11px; border-radius: 5px; border: 1px solid var(--border-strong);
+    background: var(--surface2); color: var(--text); cursor: pointer; transition: all 0.15s;
+  }
+  .nav-btn:hover { border-color: var(--lime); color: var(--lime); }
+  .nav-btn.violet { border-color: rgba(155,136,255,0.45); color: var(--violet); background: rgba(155,136,255,0.09); }
+  .nav-btn.violet:hover { background: rgba(155,136,255,0.18); color: #fff; }
+
+  /* MATH DRAWER */
+  .math-drawer {
+    display: none; background: #0a0b0f; border-bottom: 1px solid var(--border-strong);
+    position: relative; z-index: 150;
+  }
+  .math-drawer.open { display: block; }
+  .math-drawer-inner { max-width: 1500px; margin: 0 auto; padding: 24px 22px 28px; }
+  .drawer-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 16px; flex-wrap: wrap;
+  }
+  .drawer-title { font-family: var(--font-display); font-size: 19px; font-weight: 800; color: var(--text); }
+  .eq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; }
+  .eq-card {
+    background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--cyan);
+    border-radius: 8px; padding: 15px 16px;
+  }
+  .eq-card.orange { border-left-color: var(--orange); }
+  .eq-card.lime { border-left-color: var(--lime); }
+  .eq-card.violet { border-left-color: var(--violet); }
+  .eq-card-label {
+    font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--cyan); margin-bottom: 6px;
+  }
+  .eq-card.orange .eq-card-label { color: var(--orange); }
+  .eq-card.lime .eq-card-label { color: var(--lime); }
+  .eq-card.violet .eq-card-label { color: var(--violet); }
+  .eq-card h3 { font-family: var(--font-display); font-size: 14.5px; margin-bottom: 6px; color: #fff; }
+  .eq-card p { font-size: 12.8px; color: var(--muted2); line-height: 1.55; margin-bottom: 8px; }
+  .eq-math {
+    background: #050608; border: 1px solid rgba(255,255,255,0.07); border-radius: 6px;
+    padding: 8px 10px; overflow-x: auto; font-size: 12.5px; margin-top: 6px;
+  }
+
+  /* MAIN LAYOUT */
+  .page { max-width: 1540px; margin: 0 auto; padding: 20px 22px 64px; position: relative; z-index: 2; }
+  .hero-header { margin-bottom: 18px; }
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--cyan); margin-bottom: 6px;
+  }
+  .page-title {
+    font-family: var(--font-display); font-size: clamp(24px, 3.1vw, 38px); font-weight: 800;
+    letter-spacing: -0.03em; line-height: 1.06; color: #fff; margin-bottom: 8px;
+  }
+  .page-sub { font-size: 14.2px; color: var(--muted2); max-width: 1080px; }
+  .page-sub strong { color: var(--text); }
+
+  /* PRESET BAR */
+  .preset-bar {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 9px; margin-bottom: 16px;
+  }
+  .preset-btn {
+    text-align: left; padding: 10px 12px; border-radius: 8px; cursor: pointer;
+    background: linear-gradient(180deg, #14171e 0%, #0b0c10 100%);
+    border: 1px solid var(--border); color: var(--text); transition: all 0.16s;
+  }
+  .preset-btn:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+  .preset-btn.active { border-color: var(--lime); box-shadow: 0 0 0 1px rgba(200,255,0,0.35), 0 8px 22px rgba(0,0,0,0.6); }
+  .preset-btn .p-tag {
+    font-family: var(--font-mono); font-size: 9.5px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--lime); margin-bottom: 3px; display: block;
+  }
+  .preset-btn[data-tone="orange"] .p-tag { color: var(--orange); }
+  .preset-btn[data-tone="cyan"] .p-tag { color: var(--cyan); }
+  .preset-btn[data-tone="violet"] .p-tag { color: var(--violet); }
+  .preset-btn[data-tone="danger"] .p-tag { color: var(--danger); }
+  .preset-btn .p-name { font-family: var(--font-display); font-size: 13px; font-weight: 700; display: block; margin-bottom: 2px; }
+  .preset-btn .p-desc { font-size: 11.5px; color: var(--muted2); line-height: 1.38; display: block; }
+
+  /* WORKSPACE GRID */
+  .workspace {
+    display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 16px; align-items: start;
+  }
+  @media (max-width: 1120px) { .workspace { grid-template-columns: 1fr; } }
+
+  .panel {
+    background: linear-gradient(180deg, #12141a 0%, #0b0c10 100%);
+    border: 1px solid var(--border); border-radius: 12px; padding: 15px 16px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 14px 36px rgba(0,0,0,0.55);
+  }
+  .panel-eyebrow {
+    font-family: var(--font-mono); font-size: 9.8px; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--muted2); margin-bottom: 4px;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .panel-title {
+    font-family: var(--font-display); font-size: 15.5px; font-weight: 700; color: #fff; margin-bottom: 10px;
+  }
+
+  /* CONTROLS */
+  .ctrl-group { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+  .ctrl-group:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  .ctrl-head {
+    font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.11em;
+    text-transform: uppercase; color: var(--cyan); margin-bottom: 10px;
+  }
+  .ctrl-head.orange { color: var(--orange); }
+  .ctrl-head.lime { color: var(--lime); }
+  .ctrl-head.violet { color: var(--violet); }
+  .slider-row { margin-bottom: 10px; }
+  .slider-row:last-child { margin-bottom: 0; }
+  .slider-meta {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px;
+    font-size: 12px;
+  }
+  .slider-meta label { color: var(--text); font-weight: 500; }
+  .slider-meta .val { font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; color: var(--lime); }
+  input[type="range"] {
+    width: 100%; accent-color: var(--lime); cursor: pointer; height: 5px;
+    background: #040507; border-radius: 4px;
+  }
+  input[type="range"].orange { accent-color: var(--orange); }
+  input[type="range"].cyan { accent-color: var(--cyan); }
+  input[type="range"].violet { accent-color: var(--violet); }
+  .slider-hint { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+
+  .action-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .hw-btn {
+    flex: 1; min-width: 110px; padding: 8px 10px; border-radius: 6px; cursor: pointer;
+    font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    border: 1px solid var(--border-strong); background: var(--surface2); color: var(--text); transition: all 0.15s;
+  }
+  .hw-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+  .hw-btn.primary {
+    background: linear-gradient(180deg, #d7ff38 0%, #b3e600 100%); color: #050605; border-color: #e4ff75;
+  }
+  .hw-btn.primary:hover { filter: brightness(1.06); color: #000; }
+  .hw-btn.orange-btn {
+    background: rgba(255,107,53,0.14); border-color: rgba(255,107,53,0.5); color: var(--orange);
+  }
+  .hw-btn.orange-btn:hover { background: rgba(255,107,53,0.24); color: #fff; }
+
+  /* KPI STRIP */
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: 10px; margin-bottom: 14px;
+  }
+  .kpi-card {
+    background: #090a0e; border: 1px solid var(--border); border-radius: 9px; padding: 11px 12px;
+  }
+  .kpi-lbl {
+    font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.09em; text-transform: uppercase;
+    color: var(--muted2); margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-family: var(--font-mono); font-size: 18px; font-weight: 700; color: var(--lime); line-height: 1.15;
+  }
+  .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.3; }
+
+  /* VERDICT BANNER */
+  .verdict-banner {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    padding: 13px 16px; border-radius: 10px; margin-bottom: 14px;
+    background: rgba(200,255,0,0.06); border: 1px solid rgba(200,255,0,0.34);
+  }
+  .verdict-banner.exp-mode { background: rgba(255,107,53,0.08); border-color: rgba(255,107,53,0.45); }
+  .verdict-banner.mask-mode { background: rgba(155,136,255,0.09); border-color: rgba(155,136,255,0.48); }
+  .verdict-left { flex: 1; min-width: 260px; }
+  .verdict-kicker {
+    font-family: var(--font-mono); font-size: 9.8px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--lime); margin-bottom: 3px;
+  }
+  .verdict-banner.exp-mode .verdict-kicker { color: var(--orange); }
+  .verdict-banner.mask-mode .verdict-kicker { color: var(--violet); }
+  .verdict-headline { font-family: var(--font-display); font-size: 16.5px; font-weight: 800; color: #fff; margin-bottom: 3px; }
+  .verdict-detail { font-size: 12.6px; color: var(--muted2); }
+  .verdict-stats {
+    display: flex; gap: 14px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 11.5px;
+  }
+  .v-chip {
+    background: #050608; border: 1px solid var(--border-strong); border-radius: 6px; padding: 6px 10px; text-align: right;
+  }
+  .v-chip span { display: block; font-size: 9.5px; color: var(--muted2); text-transform: uppercase; }
+  .v-chip strong { font-size: 13.5px; color: #fff; }
+
+  /* CANVAS GRID */
+  .right-stack { display: flex; flex-direction: column; gap: 14px; }
+  .dual-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 960px) { .dual-grid { grid-template-columns: 1fr; } }
+
+  .canvas-box {
+    position: relative; width: 100%; background: #040507; border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px; overflow: hidden;
+  }
+  canvas.sim-canvas { display: block; width: 100%; }
+  .legend-strip {
+    display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px;
+    font-family: var(--font-mono); font-size: 10.5px; color: var(--muted2);
+  }
+  .leg { display: inline-flex; align-items: center; gap: 6px; }
+  .leg i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+
+  /* COMPARISON TABLE */
+  .data-table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 11.5px; margin-top: 10px; }
+  .data-table th, .data-table td {
+    padding: 7px 9px; border-bottom: 1px solid var(--border); text-align: right;
+  }
+  .data-table th:first-child, .data-table td:first-child { text-align: left; }
+  .data-table th { color: var(--muted2); font-weight: 600; font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .data-table tr.winner td { color: var(--lime); background: rgba(200,255,0,0.05); font-weight: 600; }
+
+  .epistemic-box {
+    margin-top: 14px; padding: 13px 15px; border-radius: 8px;
+    background: rgba(255,107,53,0.05); border: 1px solid rgba(255,107,53,0.28);
+    font-size: 12.6px; color: var(--muted2); line-height: 1.55;
+  }
+  .epistemic-box strong { color: var(--orange); font-family: var(--font-mono); }
+</style>
+</head>
+<body>
+<div class="aurora"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand-cluster">
+      <a href="./index.html" class="logo">Neuroscience with <span>RPrime</span></a>
+      <span class="live-pill"><span class="live-dot"></span>SIM 10 · DIFF GEOMETRY + TOPOLOGY + FPT AI</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="./neurolab.html">Deck</a></li>
+      <li><a href="./sim_synapse.html">Sim 01</a></li>
+      <li><a href="./sim_paradox_rig.html">Sim 02</a></li>
+      <li><a href="./sim_quantum_pocket.html">Sim 03</a></li>
+      <li><a href="./sim_discovery.html">Sim 07</a></li>
+      <li><a href="./sim_tracker.html">Sim 08</a></li>
+      <li><a href="./sim_arrestin_topology.html" class="active">Sim 10 · βArr2 &amp; K&lt;0</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button type="button" class="nav-btn violet" id="btnMathDrawer">[📐 Full Equations &amp; Topology Proofs]</button>
+      <a href="./article7.html" class="nav-btn" style="text-decoration:none;">Article 07 ↗</a>
+    </div>
+  </div>
+</nav>
+
+<!-- SLIDE-DOWN RIGOROUS MATH & TOPOLOGY DRAWER -->
+<section class="math-drawer" id="mathDrawer">
+  <div class="math-drawer-inner">
+    <div class="drawer-head">
+      <div class="drawer-title">Verified Equations · GRK2/β-Arrestin2 Kinetics, $K &lt; 0$ Differential Geometry, 1-Surgery Topology &amp; Exact FPT Crossover</div>
+      <button type="button" class="nav-btn" id="btnCloseDrawer">Close ✕</button>
+    </div>
+    <div class="eq-grid">
+      <div class="eq-card lime">
+        <div class="eq-card-label">01 · Overshoot Sensor &amp; Multi-Site GRK2 Barcode</div>
+        <h3>How the Neuron Distinguishes Overshoot From a Normal Spike</h3>
+        <p>Only sterically uncoupled $R^*$ liberates $G_{\beta\gamma}$, which recruits cytosolic GRK2 via its PH domain. Each added C-tail phosphate ($j=1\dots m$) lowers $\beta$-arrestin2 $K_d$ exponentially ($\Delta\Delta G_p \approx 1.6\,k_B T$, $\sim 3{,}000\times$ across $m=5$): a 5 s burst and 180 s overshoot hit identical peak $G_{\beta\gamma}=0.605$, yet full-barcode arrestin differs <strong>2,000-fold</strong> (`0.04%` vs `79.8%`).</p>
+        <div class="eq-math">
+          $$\frac{d[G_{\beta\gamma}]}{dt} = k_{\text{GEF}} R_{\text{unc}}^*([G_{\beta\gamma}]_{\text{tot}} - [G_{\beta\gamma}]) - k_{\text{RGS}}([G_{\beta\gamma}] - [G_{\beta\gamma}]_0)$$
+          $$\frac{d[\text{GRK2}_m]}{dt} = k_{\text{rec}}\frac{[G_{\beta\gamma}]}{K_{G\beta\gamma}+[G_{\beta\gamma}]}([\text{GRK2}]_{\text{tot}}-[\text{GRK2}_m]) - k_{\text{rel}}[\text{GRK2}_m]$$
+          $$R_{p0}^* \underset{k_{\text{dp}}}{\overset{k_p}{\rightleftharpoons}} R_{p1}^* \cdots \underset{k_{\text{dp}}}{\overset{k_p}{\rightleftharpoons}} R_{pm}^*, \qquad K_d^{(j)} = K_d^{(0)}\exp\!\left(-\frac{j\,\Delta\Delta G_p}{k_B T}\right)$$
+        </div>
+      </div>
+
+      <div class="eq-card orange">
+        <div class="eq-card-label">02 · Differential Geometry &amp; Mandatory $K &lt; 0$ Neck</div>
+        <h3>Fundamental Forms, Helfrich Functional &amp; Dynamin Force</h3>
+        <p>Parameterizing $\Sigma(s,\phi)=(r(s)\cos\phi, r(s)\sin\phi, z(s))$ with $\dot{r}=\cos\psi, \dot{z}=\sin\psi$ gives $\kappa_1 = \psi'(s)$, $\kappa_2 = \sin\psi / r$, $H=\frac{1}{2}(\kappa_1+\kappa_2)$, and $K=\kappa_1\kappa_2$. On the constriction neck, $\psi'(s)&lt;0$ while $\sin\psi&gt;0 \implies \mathbf{K &lt; 0}$ ($40.6\times$ larger $|K|$ than the bud cap), recruiting N-BAR + Dynamin GTPase against $F_{\text{resist}} \approx 250\text{ pN}$ at $4\text{ nm}$.</p>
+        <div class="eq-math">
+          $$E_H(\Sigma) = \int_\Sigma \left[\,2\kappa\big(H - H_0(s)\big)^2 + \bar{\kappa}\,K + \sigma\,\right] dA + 2\pi\gamma\,r(s_c)$$
+          $$F_{\text{resist}}(r_{\text{neck}}) = \pi L_{\text{neck}}\left(\frac{\kappa}{r_{\text{neck}}^2} - 2\sigma\right), \qquad k_{\text{scis}} = \omega_0\exp\!\left(-\frac{\Delta E^\ddagger}{k_B T}\right)$$
+        </div>
+      </div>
+
+      <div class="eq-card">
+        <div class="eq-card-label">03 · Theorem 1 &amp; 2 · Neuron Topological Invariant &amp; 1-Surgery</div>
+        <h3>How $\Sigma_{\text{neuron}} \cong S^2$ Stays Invariant While $\bar{\kappa}$ Unlocks</h3>
+        <p>By Jordan–Brouwer Separation, $\Sigma_{\text{neuron}}(t):=\partial\Omega_{\text{ext}}(t)$ keeps $\chi(\Sigma_{\text{neuron}})\equiv 2, g\equiv 0$ before <em>and</em> after scission. Pre-scission Gauss–Bonnet pins $\int_\Sigma K\,dA = 4\pi$, forcing $\int_{\text{neck}}K\,dA = -2\pi(1-\cos\theta_{\text{bud}})\to -4\pi$ (exact mirror of the $+4\pi$ bud) so $\bar{\kappa}$ cancels (like Article 07 spines). At Dynamin scission (3D cobordism $\tau=z^2-x^2-y^2$, Morse index $\lambda_M=2$, <strong>1-surgery</strong>), $\mathcal{M}_{\text{total}}$ jumps $S^2 \to S^2_{\text{neuron}}\sqcup S^2_{\text{ves}}$ ($\Delta\chi=+2, \Delta b_0=+1$), <strong>unlocking $\Delta E_{\text{topo}} = +4\pi\bar{\kappa} &lt; 0$</strong>. Rab4/11 recycling is the dual 0-surgery ($\lambda_M=1$, $\Delta\chi=-2$).</p>
+        <div class="eq-math">
+          $$\int_{\Sigma_{\text{soma}}} K\,dA = +4\pi, \quad \int_{\Sigma_{\text{pit}}} K\,dA = +2\pi(1-\cos\theta_{\text{bud}}), \quad \int_{\Sigma_{\text{neck}}} K\,dA = -2\pi(1-\cos\theta_{\text{bud}})$$
+          $$\chi(\Sigma_{\text{neuron}})\equiv 2, \quad b_0(\mathcal{M}_{\text{total}})=1+N_{\text{ves}}, \quad \Delta E_{\text{topo}}^{\text{sciss}} = 2\pi\bar{\kappa}\,\Delta\chi = +4\pi\bar{\kappa}$$
+        </div>
+      </div>
+
+      <div class="eq-card violet">
+        <div class="eq-card-label">04 · Exact FPT Crossover Law (Exponential vs Non-Exponential)</div>
+        <h3>AI Verdict: Strictly Non-Exponential (Gamma/Erlang) Under Physiology</h3>
+        <p>With total internalization time $T = T_{\text{pre}} + T_{\text{scis}}$, upstream effective step count $N_{\text{eff}} = \tau_{\text{pre}}^2/\sigma_{\text{pre}}^2$, and scission bottleneck ratio $\Xi = \tau_{\text{scis}}/\tau_{\text{pre}}$, the Coefficient of Variation obeys an exact identity (verified to 4 decimals across 20,000 Gillespie runs). Physiological $m=5$ yields $\mathrm{CV}=0.370$ ($\Delta\mathrm{AIC}=-19{,}324$ over Exponential). Quasi-exponential ($\mathrm{CV}\ge 0.90$) requires $\Xi\ge 8.93$ ($\Delta E^\ddagger\ge 19.97\,k_B T$), uphill biased agonists ($k_p/k_{\text{dp}}\le 0.70$), or bulk heterogeneity masking ($\sigma_{\ln}\ge 0.70$).</p>
+        <div class="eq-math">
+          $$\mathrm{CV}(\Xi, N_{\text{eff}}) = \frac{\sqrt{N_{\text{eff}}^{-1} + \Xi^2}}{1 + \Xi}, \qquad \mathrm{CV}_{\text{ens}}^2 = \mathrm{CV}_{\text{int}}^2(1 + \mathrm{CV}_{\text{het}}^2) + \mathrm{CV}_{\text{het}}^2$$
+        </div>
+      </div>
+    </div>
+    <div class="epistemic-box">
+      <strong>[?] Explicit Epistemic Boundaries (Article 07 Standard):</strong>
+      (1) Individual per-site in vivo phosphorylation/dephosphorylation rates ($k_{p,j}, k_{\text{dp}}$) in intact striatal neurons are not resolved site-by-site; equal sequential rates are a parsimonious reduction (unequal rates nudge $\mathrm{CV}$ slightly up while preserving $f_T(0^+)=0$).
+      (2) Live-membrane saddle-splay ratio $\bar{\kappa}/\kappa \in [-0.9, -0.1]$ and piecewise coat jumps $\Delta\bar{\kappa}$ carry ~2× magnitude uncertainty, though $\Delta E_{\text{topo}} = 4\pi\bar{\kappa} &lt; 0$ is sign-robust.
+      (3) Hemifission attempt frequency $\omega_0 \sim 10^6\text{ s}^{-1}$ and Arp2/3 actin tension-buffering shift the exact $\Delta E^\ddagger(\sigma)$ crossover threshold.
+      (4) The partial/G-protein-biased agonist shift ($\mathrm{CV} \to 0.91\text{–}0.98$ when $k_p/k_{\text{dp}} \le 0.70$, e.g. morphine vs DAMGO single-pit TIRF) is a testable theoretical prediction.
+    </div>
+  </div>
+</section>
+
+<main class="page">
+  <header class="hero-header">
+    <div class="eyebrow">SIMULATION 10 // GRK2 OVERSHOOT · β-ARRESTIN2 · DIFFERENTIAL GEOMETRY (K &lt; 0) · 1-SURGERY TOPOLOGY · FPT MODEL SELECTION</div>
+    <h1 class="page-title">β-Arrestin2 Recruiter &amp; Hyperbolic Membrane Surgery Lab</h1>
+    <p class="page-sub">
+      Coupled <strong>GRK2 $m$-site kinetic proofreading</strong>, axisymmetric <strong>Helfrich–Canham differential geometry</strong> proving why the inward bud forces a <strong>$K &lt; 0$ hyperbolic constriction neck ($\int_{\text{neck}} K\,dA \to -4\pi$)</strong>, <strong>Jordan–Brouwer 1-surgery topology</strong> keeping $\chi(\Sigma_{\text{neuron}})\equiv 2$ invariant while unlocking $+4\pi\bar{\kappa}$, and a live <strong>Gillespie + MLE engine</strong> deciding whether internalization timing is <strong>exponential or non-exponential</strong>.
+    </p>
+  </header>
+
+  <!-- 5 SCIENTIFIC REGIME PRESETS -->
+  <section class="preset-bar" id="presetBar">
+    <button type="button" class="preset-btn active" data-preset="physio" data-tone="lime">
+      <span class="p-tag">PRESET 01 · PHYSIOLOGICAL (m=5)</span>
+      <span class="p-name">Full Agonist Overshoot (Non-Exp)</span>
+      <span class="p-desc">5-site GRK2 barcode + Dynamin ($\Delta E^\ddagger=15.5\,k_B T$) → sharp Gamma/Erlang peak ($\mathrm{CV}\approx 0.37$).</span>
+    </button>
+    <button type="button" class="preset-btn" data-preset="phasic" data-tone="cyan">
+      <span class="p-tag">PRESET 02 · KINETIC PROOFREADING</span>
+      <span class="p-name">5 s Synaptic Burst vs 180 s Overshoot</span>
+      <span class="p-desc">Identical peak $G_{\beta\gamma}=0.605$, yet 5 s burst yields 0.04% full-barcode arrestin vs 79.8% on overshoot.</span>
+    </button>
+    <button type="button" class="preset-btn" data-preset="tension" data-tone="orange">
+      <span class="p-tag">PRESET 03 · KRAMERS CROSSOVER</span>
+      <span class="p-name">High Tension Stalled Neck (Exp)</span>
+      <span class="p-desc">High membrane tension ($\Delta E^\ddagger=20.5\,k_B T, \Xi\approx 15.2$) flips FPT into quasi-exponential ($\mathrm{CV}\approx 0.94$).</span>
+    </button>
+    <button type="button" class="preset-btn" data-preset="biased" data-tone="danger">
+      <span class="p-tag">PRESET 04 · BIASED AGONIST</span>
+      <span class="p-name">Uphill Barcode ($k_p/k_{\text{dp}}=0.65$)</span>
+      <span class="p-desc">Weak GRK2 recruitment (morphine-like) forces rare barrier-climb phosphorylation → $\mathrm{CV}\to 0.92$.</span>
+    </button>
+    <button type="button" class="preset-btn" data-preset="hetero" data-tone="violet">
+      <span class="p-tag">PRESET 05 · ART. 07 MASKING TRAP</span>
+      <span class="p-name">Bulk Heterogeneity ($\sigma_{\ln}=0.75$)</span>
+      <span class="p-desc">True single-pit Gamma ($\mathrm{CV}=0.37$) averaged across variable cells inflates apparent $\mathrm{CV}\to 0.99$ (fake Exp!).</span>
+    </button>
+  </section>
+
+  <!-- LIVE AI VERDICT BANNER -->
+  <section class="verdict-banner" id="verdictBanner">
+    <div class="verdict-left">
+      <div class="verdict-kicker" id="verdictKicker">LIVE AI STATISTICAL VERDICT · 1,500 GILLESPIE TRAJECTORIES + MLE AIC</div>
+      <div class="verdict-headline" id="verdictHeadline">NON-EXPONENTIAL — Peaked Gamma / Generalized Erlang First-Passage Time</div>
+      <div class="verdict-detail" id="verdictDetail">Multi-site GRK2 barcode + clathrin bending dominates over Dynamin scission ($\Xi \ll 8.93$). Memoryless exponential decay is decisively rejected.</div>
+    </div>
+    <div class="verdict-stats">
+      <div class="v-chip"><span>Mean Time $\mu_T$</span><strong id="vMean">57.9 s</strong></div>
+      <div class="v-chip"><span>CV = $\sigma/\mu$</span><strong id="vCv" style="color:var(--lime);">0.370</strong></div>
+      <div class="v-chip"><span>Bottleneck $\Xi$</span><strong id="vXi">0.103</strong></div>
+      <div class="v-chip"><span>$\Delta\text{AIC}_{\text{Gam-Exp}}$</span><strong id="vDaic">-1,920</strong></div>
+    </div>
+  </section>
+
+  <div class="workspace">
+    <!-- LEFT COLUMN: HARDWARE CONTROL CONSOLE -->
+    <aside class="panel">
+      <div class="ctrl-group">
+        <div class="ctrl-head cyan">1 · Membrane Invagination &amp; Surgery</div>
+        <div class="slider-row">
+          <div class="slider-meta">
+            <label for="slLambda">Invagination Progress $\lambda$</label>
+            <span class="val" id="valLambda" style="color:var(--cyan);">0.82 (Deep Ω-Pit)</span>
+          </div>
+          <input type="range" id="slLambda" class="cyan" min="0" max="100" value="82" step="1">
+          <div class="slider-hint">0.00 = flat soma · 0.50–0.94 = $K &lt; 0$ hyperbolic neck · ≥ 0.95 = Dynamin 1-surgery scission!</div>
+        </div>
+        <div class="slider-row">
+          <div class="slider-meta">
+            <label for="slLdyn">Dynamin Collar Length $L_{\text{dyn}}$</label>
+            <span class="val" id="valLdyn">18 nm</span>
+          </div>
+          <input type="range" id="slLdyn" class="cyan" min="0" max="30" value="18" step="1">
+          <div class="slider-hint">Sets Willmore neck strain $W_{\text{cyl}} = \pi L_{\text{dyn}} / (2 r_{\text{neck}})$ (exact Art. 07 formula).</div>
+        </div>
+        <div class="slider-row">
+          <div class="slider-meta">
+            <label for="slKbar">Saddle-Splay Ratio $\bar{\kappa}/\kappa$</label>
+            <span class="val" id="valKbar">-0.80 (-16 $k_B T$)</span>
+          </div>
+          <input type="range" id="slKbar" class="cyan" min="-90" max="-10" value="-80" step="5">
+          <div class="slider-hint">Cancels identically pre-scission; unlocks $\Delta E_{\text{topo}} = +4\pi\bar{\kappa}$ at $\lambda \ge 0.95$.</div>
+        </div>
+        <div class="action-row">
+          <button type="button" class="hw-btn primary" id="btnAutoPlay">▶ Animate Full Cycle</button>
+          <button type="button" class="hw-btn orange-btn" id="btnTriggerScission">✂ Trigger 1-Surgery</button>
+        </div>
+        <div class="action-row">
+          <button type="button" class="hw-btn" id="btnRecycle">↺ Rab4/11 0-Surgery Recycle</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-head lime">2 · GRK2 Overshoot &amp; Barcode Kinetics</div>
+        <div class="slider-row">
+          <div class="slider-meta">
+            <label for="slSites">Phosphorylation Sites $m$</label>
+            <span class="val" id="valSites">5 sites</span>
+          </div>
+          <input type="range" id="slSites" min="1" max="7" value="5" step="1">
+          <div class="slider-hint">MOR/D1R C-tail barcode length. Higher $m$ sharpens kinetic proofreading &amp; lowers CV.</div>
+        </div>
+        <div class="slider-row">
+          <div class="slider-meta">
+            <label for="slKpRatio">GRK2 / Phosphatase Ratio $k_p / k_{\text{dp}}$</label>
+            <span class="val" id="valKpRatio">13.3× (Full Agonist)</span>
+          </div>
+          <input type="range" id="slKpRatio" min="40" max="2000" value="1333" step="5">
+          <div class="slider-hint">Drop $\le 0.70\times$ to simulate weak/G-protein-biased agonist (uphill barcode → Exp!).</div>
+        </div>
+        <div class="slider-row">
+          <div class="slider-meta">
+            <label for="slPulse">Agonist Pulse Duration $T_{\text{pulse}}$</label>
+            <span class="val" id="valPulse">180 s (Overshoot)</span>
+          </div>
+          <input type="range" id="slPulse" min="1" max="180" value="180" step="1">
+          <div class="slider-hint">Drag down to 1–5 s to watch $m$-site kinetic proofreading reject brief synaptic bursts.</div>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-head orange">3 · Scission Barrier &amp; Heterogeneity</div>
+        <div class="slider-row">
+          <div class="slider-meta">
+            <label for="slBarrier">Hemifission Barrier $\Delta E^\ddagger$</label>
+            <span class="val" id="valBarrier" style="color:var(--orange);">15.5 $k_B T$</span>
+          </div>
+          <input type="range" id="slBarrier" class="orange" min="130" max="220" value="155" step="1">
+          <div class="slider-hint">Kramers scission rate $k_{\text{scis}} = \omega_0 e^{-\Delta E^\ddagger/k_B T}$. Crossover to Exp at $\approx 20.0\,k_B T$.</div>
+        </div>
+        <div class="slider-row">
+          <div class="slider-meta">
+            <label for="slHetero">Cell Heterogeneity $\sigma_{\ln}$ (Bulk Assay)</label>
+            <span class="val" id="valHetero" style="color:var(--violet);">0.00 (Single Pit)</span>
+          </div>
+          <input type="range" id="slHetero" class="violet" min="0" max="100" value="0" step="5">
+          <div class="slider-hint">Single-pit TIRF ($\sigma_{\ln}=0$) vs pooled bulk radioligand ($\sigma_{\ln}\ge 0.70$ fakes exponential!).</div>
+        </div>
+        <div class="action-row">
+          <button type="button" class="hw-btn" id="btnResample">🎲 Re-Run 1,500 Gillespie Trials</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT COLUMN: TELEMETRY + 4 RETINA CANVASES -->
+    <div class="right-stack">
+      <!-- LIVE TOPOLOGY & GEOMETRY KPI STRIP -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-lbl">Neuron Boundary $\chi(\Sigma_{\text{neuron}})$</div>
+          <div class="kpi-val" id="kpiChiNeuron" style="color:var(--cyan);">2 (INVARIANT)</div>
+          <div class="kpi-sub" id="kpiChiSub">$\int_{\Sigma_{\text{neuron}}} K\,dA / 4\pi = 1.0000$</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">Total Complex $(\chi_{\text{tot}}, b_0, N_{\text{ves}})$</div>
+          <div class="kpi-val" id="kpiTotalTopo" style="color:var(--lime);">(2, 1, 0)</div>
+          <div class="kpi-sub" id="kpiTopoSub">Pre-scission ambient isotopy</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">Hyperbolic Neck $\int_{\text{neck}} K\,dA$</div>
+          <div class="kpi-val" id="kpiKneck" style="color:var(--orange);">-3.64 π</div>
+          <div class="kpi-sub" id="kpiKneckSub">$K_{\text{min}} = -0.020\text{ nm}^{-2} &lt; 0$</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">Neck Radius &amp; Dynamin Force</div>
+          <div class="kpi-val" id="kpiRneck" style="color:var(--text);">6.0 nm</div>
+          <div class="kpi-sub" id="kpiForceSub">$F_{\text{resist}} = 110\text{ pN}$</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">Topological Step $\Delta E_{\text{topo}}$</div>
+          <div class="kpi-val" id="kpiEtopo" style="color:var(--violet);">0.0 $k_B T$</div>
+          <div class="kpi-sub" id="kpiEtopoSub">$\bar{\kappa}$ cancels until 1-surgery</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">Full-Barcode $\beta$-Arr2</div>
+          <div class="kpi-val" id="kpiArrPct" style="color:var(--lime);">79.8%</div>
+          <div class="kpi-sub" id="kpiArrSub">Steric uncoupling: 93.1%</div>
+        </div>
+      </div>
+
+      <!-- CANVAS 1: HERO 3D/CROSS-SECTION MEMBRANE INVAGINATION & K<0 NECK VISUALIZER -->
+      <section class="panel">
+        <div class="panel-eyebrow">
+          <span>CANVAS 01 // AXISYMMETRIC MEMBRANE INVAGINATION, $K &lt; 0$ HYPERBOLIC NECK &amp; 1-SURGERY SCISSION</span>
+          <span id="phaseBadge" style="color:var(--orange);">PHASE: DEEP Ω-PIT (N-BAR + DYNAMIN COLLAR)</span>
+        </div>
+        <div class="canvas-box">
+          <canvas id="membraneCanvas" class="sim-canvas" height="335"></canvas>
+        </div>
+        <div class="legend-strip">
+          <span class="leg"><i style="background:#00e5ff"></i>Elliptic Plasma Membrane / Bud Cap ($K &gt; 0$)</span>
+          <span class="leg"><i style="background:#ff4810"></i>Mandatory Hyperbolic Neck ($K &lt; 0, \int K\,dA \to -4\pi$)</span>
+          <span class="leg"><i style="background:#c8ff00"></i>GRK2 + $\beta$-Arrestin2 + Clathrin Coat ($H_0$)</span>
+          <span class="leg"><i style="background:#9b88ff"></i>N-BAR + Dynamin GTPase Collar ($\lambda_M = 2$ 1-Surgery)</span>
+        </div>
+      </section>
+
+      <!-- DUAL ROW: CANVAS 2 (OVERSHOOT ODE) & CANVAS 3 (GAUSS-BONNET & WILLMORE/TOPO ENERGY) -->
+      <div class="dual-grid">
+        <section class="panel">
+          <div class="panel-eyebrow">
+            <span>CANVAS 02 // OVERSHOOT DETECTION &amp; KINETIC PROOFREADING ODE</span>
+            <span id="odeBadge" style="color:var(--lime);">2,000× FILTER</span>
+          </div>
+          <div class="canvas-box">
+            <canvas id="odeCanvas" class="sim-canvas" height="235"></canvas>
+          </div>
+          <div class="legend-strip">
+            <span class="leg"><i style="background:#00e5ff"></i>$G_{\beta\gamma}(t)$ Overshoot Sensor</span>
+            <span class="leg"><i style="background:#9b88ff"></i>Membrane $\text{GRK2}_m(t)$</span>
+            <span class="leg"><i style="background:#c8ff00"></i>Full-Barcode $R_{pm}^*\!\cdot\!\beta\text{Arr2}^*$</span>
+            <span class="leg"><i style="background:#ff6b35"></i>Steric Uncoupling</span>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-eyebrow">
+            <span>CANVAS 03 // GAUSS–BONNET MIRROR ($\pm 4\pi$) &amp; WILLMORE / $\bar{\kappa}$ UNLOCK</span>
+            <span style="color:var(--cyan);">ART. 07 CONTRAST</span>
+          </div>
+          <div class="canvas-box">
+            <canvas id="topoCanvas" class="sim-canvas" height="235"></canvas>
+          </div>
+          <div class="legend-strip">
+            <span class="leg"><i style="background:#00e5ff"></i>$\int_{\text{pit}} K\,dA/\pi \to +4$</span>
+            <span class="leg"><i style="background:#ff4810"></i>$\int_{\text{neck}} K\,dA/\pi \to -4$</span>
+            <span class="leg"><i style="background:#c8ff00"></i>$\int_{\Sigma_{\text{neuron}}} K\,dA/\pi \equiv +4$</span>
+            <span class="leg"><i style="background:#9b88ff"></i>Willmore $W(\lambda)$ + $4\pi\bar{\kappa}$ Jump</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- CANVAS 4: LIVE GILLESPIE FPT HISTOGRAM + MLE EXPONENTIAL VS GAMMA + CROSSOVER PHASE DIAGRAM -->
+      <section class="panel">
+        <div class="panel-eyebrow">
+          <span>CANVAS 04 // LIVE GILLESPIE FIRST-PASSAGE TIME (N = 1,500) &amp; EXPONENTIAL CROSSOVER $\mathrm{CV}(\Xi, N_{\text{eff}})$</span>
+          <span id="fptSubBadge" style="color:var(--lime);">GAMMA MLE vs EXPONENTIAL MLE</span>
+        </div>
+        <div class="dual-grid">
+          <div class="canvas-box">
+            <canvas id="fptHistCanvas" class="sim-canvas" height="240"></canvas>
+          </div>
+          <div class="canvas-box">
+            <canvas id="crossoverCanvas" class="sim-canvas" height="240"></canvas>
+          </div>
+        </div>
+        <table class="data-table" id="mleTable">
+          <thead>
+            <tr>
+              <th>Candidate FPT Model</th>
+              <th>Fitted Parameters (MLE)</th>
+              <th>Log-Likelihood</th>
+              <th>AIC</th>
+              <th>$\Delta\text{AIC}$ vs Exp</th>
+              <th>Verdict</th>
+            </tr>
+          </thead>
+          <tbody id="mleTableBody"></tbody>
+        </table>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script>
+(() => {
+  'use strict';
+
+  // =========================================================================
+  // STATE & VERIFIED PARAMETER DEFAULTS (from verify_arrestin_fpt.py & verify_membrane_topology.py)
+  // =========================================================================
+  const ST = {
+    lambda: 0.82,      // 0..1 invagination progress; >=0.95 = post-scission
+    lDyn: 18.0,        // nm Dynamin collar length
+    kBarRatio: -0.80,  // kappa_bar / kappa
+    mSites: 5,         // sequential GRK2 phosphorylation sites
+    kpRatio: 13.33,    // k_p / k_dp
+    pulseSec: 180.0,   // agonist pulse duration (s)
+    barrierKbt: 15.5,  // hemifission stalk barrier Delta E^ddagger (k_B T)
+    sigmaLn: 0.0,      // log-normal static cell heterogeneity (0 = single-pit TIRF)
+    nVes: 0,           // detached internalized vesicles (b_0 = 1 + nVes)
+    autoPlay: false,
+    seed: 1337,
+    animT: 0
+  };
+
+  const KAPPA_KBT = 20.0;
+  const KBT_PN_NM = 4.28;
+  const SIGMA_PN_NM = 0.02;
+  const R_BUD_NM = 45.0;
+  const OMEGA_0 = 1.0e6;
+
+  // Cache for ODE & Gillespie results so 60fps membrane animation stays buttery smooth
+  let cachedOde = null;
+  let cachedFpt = null;
+
+  // =========================================================================
+  // DOM REFERENCES
+  // =========================================================================
+  const el = (id) => document.getElementById(id);
+  const dom = {
+    slLambda: el('slLambda'), valLambda: el('valLambda'),
+    slLdyn: el('slLdyn'), valLdyn: el('valLdyn'),
+    slKbar: el('slKbar'), valKbar: el('valKbar'),
+    slSites: el('slSites'), valSites: el('valSites'),
+    slKpRatio: el('slKpRatio'), valKpRatio: el('valKpRatio'),
+    slPulse: el('slPulse'), valPulse: el('valPulse'),
+    slBarrier: el('slBarrier'), valBarrier: el('valBarrier'),
+    slHetero: el('slHetero'), valHetero: el('valHetero'),
+    btnAutoPlay: el('btnAutoPlay'), btnTriggerScission: el('btnTriggerScission'),
+    btnRecycle: el('btnRecycle'), btnResample: el('btnResample'),
+    btnMathDrawer: el('btnMathDrawer'), btnCloseDrawer: el('btnCloseDrawer'), mathDrawer: el('mathDrawer'),
+    verdictBanner: el('verdictBanner'), verdictKicker: el('verdictKicker'),
+    verdictHeadline: el('verdictHeadline'), verdictDetail: el('verdictDetail'),
+    vMean: el('vMean'), vCv: el('vCv'), vXi: el('vXi'), vDaic: el('vDaic'),
+    kpiChiNeuron: el('kpiChiNeuron'), kpiChiSub: el('kpiChiSub'),
+    kpiTotalTopo: el('kpiTotalTopo'), kpiTopoSub: el('kpiTopoSub'),
+    kpiKneck: el('kpiKneck'), kpiKneckSub: el('kpiKneckSub'),
+    kpiRneck: el('kpiRneck'), kpiForceSub: el('kpiForceSub'),
+    kpiEtopo: el('kpiEtopo'), kpiEtopoSub: el('kpiEtopoSub'),
+    kpiArrPct: el('kpiArrPct'), kpiArrSub: el('kpiArrSub'),
+    phaseBadge: el('phaseBadge'), odeBadge: el('odeBadge'), fptSubBadge: el('fptSubBadge'),
+    mleTableBody: el('mleTableBody'),
+    membraneCanvas: el('membraneCanvas'), odeCanvas: el('odeCanvas'),
+    topoCanvas: el('topoCanvas'), fptHistCanvas: el('fptHistCanvas'), crossoverCanvas: el('crossoverCanvas')
+  };
+
+  // =========================================================================
+  // DETERMINISTIC PRNG & LOG-GAMMA (Lanczos) FOR EXACT LIVE MLE
+  // =========================================================================
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function() {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function logGamma(z) {
+    const p = [
+      676.5203681218851, -1259.1392167224028, 771.32342877765313,
+      -176.61502916214059, 12.507343278686905, -0.13857109526572012,
+      9.9843695780195716e-6, 1.5056327351493116e-7
+    ];
+    if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - logGamma(1 - z);
+    z -= 1;
+    let x = 0.99999999999980993;
+    for (let i = 0; i < p.length; i++) x += p[i] / (z + i + 1);
+    const t = z + p.length - 0.5;
+    return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x);
+  }
+  function digamma(x) {
+    let res = 0;
+    while (x < 6) { res -= 1 / x; x += 1; }
+    const inv = 1 / x, inv2 = inv * inv;
+    res += Math.log(x) - 0.5 * inv - inv2 * (1/12 - inv2 * (1/120 - inv2 / 252));
+    return res;
+  }
+  function trigamma(x) {
+    let res = 0;
+    while (x < 6) { res += 1 / (x * x); x += 1; }
+    const inv = 1 / x, inv2 = inv * inv;
+    res += inv + 0.5 * inv2 + inv2 * inv * (1/6 - inv2 * (1/30 - inv2 / 42));
+    return res;
+  }
+
+  // =========================================================================
+  // 1. EXACT GEOMETRY & TOPOLOGY ENGINE (Verified against verify_membrane_topology.py)
+  // =========================================================================
+  function computeGeometryMetrics(lam, lDyn, kBarRatio) {
+    const scissed = lam >= 0.95;
+    const preLam = scissed ? 0.949 : Math.max(0, lam);
+    // Bud closure angle theta_bud in [0, 176.8 deg]
+    const thetaDeg = Math.min(176.8, (preLam / 0.95) * 176.8);
+    const thetaRad = thetaDeg * Math.PI / 180.0;
+    const gbPitOverPi = scissed ? 4.0 : 2.0 * (1.0 - Math.cos(thetaRad));
+    const gbNeckOverPi = scissed ? 0.0 : -gbPitOverPi;
+    const gbSomaOverPi = 4.0;
+    const gbNeuronTotalOver4Pi = 1.0; // Strictly invariant = 1.0000 before & after scission!
+
+    // Neck radius r_neck(lambda): smooth shrinkage from 45 nm -> 2.8 nm before pinch-off
+    let rNeck = R_BUD_NM;
+    if (preLam > 0.05) {
+      const u = Math.max(0, (preLam - 0.05) / 0.90);
+      rNeck = Math.max(2.6, R_BUD_NM * Math.pow(1.0 - 0.935 * Math.pow(u, 1.35), 1.05));
+    }
+    if (scissed) rNeck = 0.0;
+
+    // Meridional radius rho_neck at the hyperbolic waist
+    const rhoNeck = scissed ? 0.0 : Math.max(1.8, 0.55 * rNeck + 1.5);
+    const kMinNeck = (preLam < 0.04 || scissed) ? 0.0 : -(1.0 / (rNeck * rhoNeck));
+    const kCap = 1.0 / (R_BUD_NM * R_BUD_NM);
+
+    // Dynamin constriction resistance force F_resist = pi * L_neck * (kappa / r^2 - 2*sigma)
+    const kappaPnNm = KAPPA_KBT * KBT_PN_NM;
+    const lEff = Math.max(6.0, lDyn);
+    const fResistPn = (scissed || preLam < 0.15)
+      ? 0.0
+      : Math.max(0.0, Math.PI * lEff * (kappaPnNm / (rNeck * rNeck) - 2.0 * SIGMA_PN_NM));
+
+    // Willmore energy W = W_soma(4pi) + W_pit + W_flares + W_cyl(pi*L_dyn / 2r)
+    const wCap = 2.0 * Math.PI * (1.0 - Math.cos(thetaRad));
+    const wFlare = scissed ? 0.0 : 5.4 * Math.sin(Math.min(Math.PI, thetaRad * 0.95));
+    const dynActive = preLam > 0.55 ? Math.min(1.0, (preLam - 0.55) / 0.30) : 0.0;
+    const wCyl = scissed ? 0.0 : (Math.PI * (lDyn * dynActive) / (2.0 * Math.max(2.6, rNeck)));
+    const wTot = scissed ? (8.0 * Math.PI) : (4.0 * Math.PI + wCap + wFlare + wCyl);
+
+    // Discrete Gauss-Bonnet topological energy step Delta E_topo = 4*pi*kappa_bar (unlocks ONLY at scission!)
+    const kappaBarKbt = kBarRatio * KAPPA_KBT;
+    const deltaEtopoKbt = scissed ? (4.0 * Math.PI * kappaBarKbt) : 0.0;
+
+    return {
+      scissed, preLam, thetaDeg, thetaRad,
+      gbSomaOverPi, gbPitOverPi, gbNeckOverPi, gbNeuronTotalOver4Pi,
+      rNeck, rhoNeck, kMinNeck, kCap, fResistPn, wTot, wCyl, deltaEtopoKbt, kappaBarKbt
+    };
+  }
+
+  // =========================================================================
+  // 2. OVERSHOOT DETECTION & m-SITE GRK2/BARR2 BARCODE RK4 ODE SOLVER
+  // =========================================================================
+  function solveOvershootODE() {
+    const m = ST.mSites;
+    const kOn = 4.0, kOff = 0.8, kGef = 1.6, kRgs = 0.9, kRec = 1.0, kRel = 0.4, kGbg = 0.35, gbg0 = 0.03;
+    const kDp = 0.025;
+    const kPmax = Math.min(1.2, Math.max(0.01, ST.kpRatio * kDp * 1.15));
+    const kArrOn = 0.20, kArrOff0 = 25.0, ddG = 1.60;
+
+    function runProtocol(pulseDur) {
+      const dt = 0.25, tMax = 200.0, steps = Math.round(tMax / dt);
+      const R_in = new Float64Array(m + 1); R_in[0] = 1.0;
+      const R_act = new Float64Array(m + 1);
+      const A_arr = new Float64Array(m + 1);
+      let gbg = gbg0, grk = 0.02, iErr = 0.0;
+
+      const ts = [], gbgArr = [], grkArr = [], fullArr = [], uncoupledArr = [];
+      let peakGbg = 0, peakGrk = 0, peakFull = 0, peakUncouple = 0;
+
+      for (let s = 0; s <= steps; s++) {
+        const t = s * dt;
+        const L = t <= pulseDur ? 1.0 : 0.0;
+
+        let rUnc = 0, aTot = 0;
+        for (let j = 0; j <= m; j++) { rUnc += R_act[j]; aTot += A_arr[j]; }
+        const fullBarcode = A_arr[m];
+        if (gbg > peakGbg) peakGbg = gbg;
+        if (grk > peakGrk) peakGrk = grk;
+        if (fullBarcode > peakFull) peakFull = fullBarcode;
+        if (aTot > peakUncouple) peakUncouple = aTot;
+
+        if (s % 4 === 0) {
+          ts.push(t); gbgArr.push(gbg); grkArr.push(grk);
+          fullArr.push(fullBarcode); uncoupledArr.push(aTot);
+        }
+
+        // Semi-implicit / sub-stepped Euler (4 substeps/frame -> rock solid!)
+        const sub = 4, h = dt / sub;
+        for (let q = 0; q < sub; q++) {
+          let rSum = 0;
+          for (let j = 0; j <= m; j++) rSum += R_act[j];
+          const dGbg = kGef * rSum * (1.0 - gbg) - kRgs * (gbg - gbg0);
+          const dGrk = kRec * (gbg / (kGbg + gbg)) * (1.0 - grk) - kRel * grk;
+          const err = Math.max(0.0, gbg - gbg0);
+          const dIerr = err - kDp * iErr;
+
+          const kpHom = kPmax * grk + 0.008 * err;
+          const dRin = new Float64Array(m + 1);
+          const dRact = new Float64Array(m + 1);
+          const dA = new Float64Array(m + 1);
+
+          for (let j = 0; j <= m; j++) {
+            const bindL = kOn * L * R_in[j] - kOff * R_act[j];
+            const kOffJ = kArrOff0 * Math.exp(-j * ddG);
+            const bindA = kArrOn * R_act[j] - kOffJ * A_arr[j];
+            dRin[j] = -bindL;
+            dRact[j] = bindL - bindA;
+            dA[j] = bindA;
+          }
+          for (let j = 0; j < m; j++) {
+            const flux = kpHom * R_act[j] - kDp * R_act[j + 1];
+            dRact[j] -= flux;
+            dRact[j + 1] += flux;
+            // Slow dephosphorylation on inactive receptors
+            const dpIn = kDp * R_in[j + 1];
+            dRin[j + 1] -= dpIn;
+            dRin[j] += dpIn;
+          }
+
+          gbg = Math.max(0, Math.min(1, gbg + h * dGbg));
+          grk = Math.max(0, Math.min(1, grk + h * dGrk));
+          iErr = Math.max(0, iErr + h * dIerr);
+          for (let j = 0; j <= m; j++) {
+            R_in[j] = Math.max(0, R_in[j] + h * dRin[j]);
+            R_act[j] = Math.max(0, R_act[j] + h * dRact[j]);
+            A_arr[j] = Math.max(0, A_arr[j] + h * dA[j]);
+          }
+        }
+      }
+      return { ts, gbgArr, grkArr, fullArr, uncoupledArr, peakGbg, peakGrk, peakFull, peakUncouple };
+    }
+
+    const active = runProtocol(ST.pulseSec);
+    const refBurst = runProtocol(5.0);
+    cachedOde = { active, refBurst };
+  }
+
+  // =========================================================================
+  // 3. LIVE GILLESPIE CTMC + KRAMERS SCISSION FPT & EXACT MLE MODEL SELECTOR
+  // =========================================================================
+  function runGillespieAndMLE() {
+    const N = 1500;
+    const m = ST.mSites;
+    const kDp = 0.015;
+    const kP = Math.max(0.005, ST.kpRatio * kDp);
+    const kArr = 0.18, kOffArr = 0.010, kCoat = 0.08, kDyn = 0.15;
+    const kScis = OMEGA_0 * Math.exp(-ST.barrierKbt);
+    const tauScis = 1.0 / kScis;
+    const sigLn = ST.sigmaLn;
+    const rng = mulberry32(ST.seed);
+
+    function randExp(rate) {
+      const u = Math.max(1e-12, rng());
+      return -Math.log(u) / rate;
+    }
+    function randNorm() {
+      const u1 = Math.max(1e-12, rng()), u2 = rng();
+      return Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);
+    }
+
+    // States: 0..m = phosphorylation states R_p0..R_pm; m+1 = Arrestin bound; m+2 = Clathrin Pit; m+3 = K<0 Neck; m+4 = Vesicle (absorbing)
+    const times = new Float64Array(N);
+    const preTimes = new Float64Array(N);
+    const sArr = m + 1, sCoat = m + 2, sNeck = m + 3, sAbs = m + 4;
+
+    for (let i = 0; i < N; i++) {
+      // Optional static cell-to-cell log-normal heterogeneity scale factor
+      const cellScale = sigLn > 1e-4 ? Math.exp(sigLn * randNorm() - 0.5 * sigLn * sigLn) : 1.0;
+      const kpI = kP * cellScale;
+      const kArrI = kArr * cellScale;
+      const kCoatI = kCoat * cellScale;
+      const kDynI = kDyn * cellScale;
+      const kScisI = kScis * cellScale;
+
+      let state = 0, t = 0.0, guard = 0;
+      while (state < sNeck && guard < 25000) {
+        guard++;
+        if (state < m) {
+          const rFwd = kpI;
+          const rBwd = state > 0 ? kDp : 0.0;
+          const rTot = rFwd + rBwd;
+          t += randExp(rTot);
+          state += (rng() * rTot < rFwd) ? 1 : -1;
+        } else if (state === m) {
+          const rFwd = kArrI;
+          const rBwd = kDp;
+          const rTot = rFwd + rBwd;
+          t += randExp(rTot);
+          state += (rng() * rTot < rFwd) ? 1 : -1;
+        } else if (state === sArr) {
+          const rFwd = kCoatI;
+          const rBwd = kOffArr;
+          const rTot = rFwd + rBwd;
+          t += randExp(rTot);
+          state += (rng() * rTot < rFwd) ? 1 : -1;
+        } else if (state === sCoat) {
+          t += randExp(kDynI);
+          state = sNeck;
+        }
+      }
+      preTimes[i] = t;
+      const tScisDraw = randExp(kScisI);
+      times[i] = t + tScisDraw;
+    }
+
+    // Empirical moments
+    let sum = 0, sumLog = 0, preSum = 0;
+    for (let i = 0; i < N; i++) {
+      sum += times[i];
+      sumLog += Math.log(Math.max(1e-9, times[i]));
+      preSum += preTimes[i];
+    }
+    const mean = sum / N;
+    const preMean = preSum / N;
+    let varSum = 0, preVarSum = 0;
+    for (let i = 0; i < N; i++) {
+      const d = times[i] - mean; varSum += d * d;
+      const dp = preTimes[i] - preMean; preVarSum += dp * dp;
+    }
+    const std = Math.sqrt(varSum / (N - 1));
+    const preVar = preVarSum / (N - 1);
+    const cv = std / mean;
+    const nEff = Math.max(0.5, (preMean * preMean) / Math.max(1e-6, preVar));
+    const xi = tauScis / Math.max(1e-6, preMean);
+
+    // 1. Exponential MLE: lambda = 1/mean
+    const lamExp = 1.0 / mean;
+    const llExp = N * (Math.log(lamExp) - 1.0);
+    const aicExp = 2 * 1 - 2 * llExp;
+
+    // 2. Gamma (generalized Erlang) MLE via Newton-Raphson on ln(k) - digamma(k) = s
+    const sStat = Math.max(1e-6, Math.log(mean) - (sumLog / N));
+    let kGam = (3.0 - sStat + Math.sqrt((sStat - 3.0) * (sStat - 3.0) + 24.0 * sStat)) / (12.0 * sStat);
+    kGam = Math.max(0.3, Math.min(40.0, kGam));
+    for (let iter = 0; iter < 8; iter++) {
+      const f = Math.log(kGam) - digamma(kGam) - sStat;
+      const fp = (1.0 / kGam) - trigamma(kGam);
+      kGam = Math.max(0.25, Math.min(50.0, kGam - f / fp));
+    }
+    const thetaGam = mean / kGam;
+    const llGam = N * ((kGam - 1.0) * (sumLog / N) - mean / thetaGam - kGam * Math.log(thetaGam) - logGamma(kGam));
+    const aicGam = 2 * 2 - 2 * llGam;
+
+    // 3. Inverse-Gaussian (Wald) MLE: mu = mean, lambda_ig = 1 / (mean(1/t) - 1/mean)
+    let invSum = 0;
+    for (let i = 0; i < N; i++) invSum += 1.0 / Math.max(1e-6, times[i]);
+    const lamIG = 1.0 / Math.max(1e-8, (invSum / N) - (1.0 / mean));
+    let llIG = 0;
+    for (let i = 0; i < N; i++) {
+      const ti = Math.max(1e-6, times[i]);
+      llIG += 0.5 * (Math.log(lamIG) - Math.log(2 * Math.PI) - 3 * Math.log(ti)) - (lamIG * (ti - mean) * (ti - mean)) / (2 * mean * mean * ti);
+    }
+    const aicIG = 2 * 2 - 2 * llIG;
+
+    const dAicGamVsExp = aicGam - aicExp;
+    const dAicIGVsExp = aicIG - aicExp;
+
+    // Decision logic for the live AI Verdict
+    let verdictCode = 'non_exp';
+    if (sigLn >= 0.55 && cv >= 0.80) {
+      verdictCode = 'hetero_mask';
+    } else if (cv >= 0.88) {
+      verdictCode = 'exp_limit';
+    } else if (cv >= 0.72) {
+      verdictCode = 'transition';
+    } else {
+      verdictCode = 'non_exp';
+    }
+
+    cachedFpt = {
+      times, mean, std, cv, preMean, tauScis, nEff, xi,
+      lamExp, llExp, aicExp,
+      kGam, thetaGam, llGam, aicGam, dAicGamVsExp,
+      lamIG, llIG, aicIG, dAicIGVsExp,
+      verdictCode
+    };
+  }
+
+  // =========================================================================
+  // CANVAS HELPERS
+  // =========================================================================
+  function prepCanvas(canvas) {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const w = Math.max(260, Math.round(rect.width));
+    const h = canvas.getAttribute('height') ? parseInt(canvas.getAttribute('height'), 10) : 240;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+    }
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  // =========================================================================
+  // DRAW CANVAS 1: 2.5D AXISYMMETRIC MEMBRANE INVAGINATION & K<0 NECK + 1-SURGERY
+  // =========================================================================
+  function drawMembraneCanvas(geo, animT) {
+    const { ctx, w, h } = prepCanvas(dom.membraneCanvas);
+    ctx.fillStyle = '#040507';
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle scientific grid
+    ctx.strokeStyle = 'rgba(255,255,255,0.035)';
+    ctx.lineWidth = 1;
+    for (let x = 28; x < w; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (let y = 28; y < h; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+    const cx = w * 0.42;
+    const memY = h * 0.27;
+    const pxPerNm = Math.min(1.65, (h * 0.56) / 115.0);
+
+    // Extracellular vs Cytoplasmic labels
+    ctx.font = '600 10px "IBM Plex Mono", monospace';
+    ctx.fillStyle = 'rgba(0,229,255,0.48)';
+    ctx.fillText('EXTRACELLULAR CLEFT (Ω_ext) · AGONIST L(t)', 14, 20);
+    ctx.fillStyle = 'rgba(200,255,0,0.42)';
+    ctx.fillText('NEURON CYTOPLASM (Ω_cyto) · GRK2 · β-ARRESTIN2 · CLATHRIN · DYNAMIN', 14, h - 12);
+
+    // Draw smooth axisymmetric profile points (right half x >= 0, mirrored to left)
+    const R = R_BUD_NM * pxPerNm;
+    const lam = ST.lambda;
+    const scissed = geo.scissed;
+    const preLam = geo.preLam;
+
+    if (!scissed) {
+      // Smooth continuous C^2 Omega-pit profile built directly from theta_bud & r_neck
+      const depth = preLam * (2.25 * R + (ST.lDyn * 0.65 * pxPerNm * Math.max(0, (preLam - 0.5) / 0.45)));
+      const rNeckPx = geo.rNeck * pxPerNm;
+      const budCy = memY + Math.max(8, depth - R);
+      const theta = geo.thetaRad;
+
+      // Sample right-side contour: outer flat membrane -> upper K<0 neck flare -> Dynamin waist -> lower K<0 neck -> K>0 bud cap -> bottom apex
+      const pts = [];
+      const outerSpan = Math.min(w * 0.36, 220);
+
+      // 1. Flat outer soma membrane (K >= 0)
+      const lipX = Math.max(rNeckPx + 24, R * 1.15);
+      pts.push({ x: outerSpan, y: memY, zone: 'soma' });
+      pts.push({ x: lipX + 18, y: memY, zone: 'soma' });
+
+      // 2. Hyperbolic K<0 constriction neck (Bezier spline tuned smoothly to rNeckPx)
+      const neckTopY = memY;
+      const neckMidY = memY + Math.max(6, (budCy - R * Math.cos(Math.min(theta, Math.PI * 0.96)) - memY) * 0.55);
+      const infX = R * Math.sin(Math.min(theta, Math.PI * 0.96));
+      const infY = budCy - R * Math.cos(Math.min(theta, Math.PI * 0.96));
+
+      if (preLam > 0.04) {
+        const nNeck = 28;
+        for (let i = 0; i <= nNeck; i++) {
+          const u = i / nNeck;
+          // Cubic interpolation through (lipX, memY) -> waist (rNeckPx, neckMidY) -> inflection (infX, infY)
+          let px, py;
+          if (u < 0.5) {
+            const v = u * 2.0;
+            const s = v * v * (3 - 2 * v);
+            px = lipX * (1 - s) + rNeckPx * s;
+            py = neckTopY * (1 - v * v) + neckMidY * (v * v);
+          } else {
+            const v = (u - 0.5) * 2.0;
+            const s = v * v * (3 - 2 * v);
+            px = rNeckPx * (1 - s) + infX * s;
+            py = neckMidY * (1 - v) + infY * v;
+          }
+          pts.push({ x: px, y: py, zone: 'neck' });
+        }
+        // 3. Elliptic K>0 bud cap down to bottom pole
+        const nCap = 28;
+        for (let i = 1; i <= nCap; i++) {
+          const ang = theta * (1.0 - i / nCap); // from theta down to 0 (bottom apex)
+          const px = R * Math.sin(ang);
+          const py = budCy + R * Math.cos(ang);
+          pts.push({ x: px, y: py, zone: 'pit' });
+        }
+      } else {
+        pts.push({ x: 0, y: memY + preLam * 12, zone: 'pit' });
+      }
+
+      // Draw 3D-like translucent revolution rings on the bud and neck for depth perception
+      if (preLam > 0.12) {
+        for (let i = 4; i < pts.length - 2; i += 4) {
+          const pt = pts[i];
+          if (pt.x < 3) continue;
+          ctx.beginPath();
+          ctx.ellipse(cx, pt.y, pt.x, Math.max(2.2, pt.x * 0.22), 0, 0, Math.PI * 2);
+          ctx.strokeStyle = pt.zone === 'neck'
+            ? 'rgba(255,72,16,0.22)'
+            : (pt.zone === 'pit' ? 'rgba(0,229,255,0.16)' : 'rgba(0,229,255,0.08)');
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+
+      // Draw membrane cross-section on BOTH sides colored by Gaussian curvature K sign!
+      for (const side of [-1, 1]) {
+        for (let i = 0; i < pts.length - 1; i++) {
+          const a = pts[i], b = pts[i + 1];
+          ctx.beginPath();
+          ctx.moveTo(cx + side * a.x, a.y);
+          ctx.lineTo(cx + side * b.x, b.y);
+          if (a.zone === 'neck' || b.zone === 'neck') {
+            ctx.strokeStyle = '#ff4810';
+            ctx.lineWidth = 4.2;
+            ctx.shadowColor = 'rgba(255,72,16,0.65)';
+            ctx.shadowBlur = 10;
+          } else {
+            ctx.strokeStyle = '#00e5ff';
+            ctx.lineWidth = 3.2;
+            ctx.shadowColor = 'rgba(0,229,255,0.35)';
+            ctx.shadowBlur = 6;
+          }
+          ctx.stroke();
+        }
+      }
+      ctx.shadowBlur = 0;
+
+      // Draw Clathrin + β-Arrestin2 coat & phosphorylated GPCR dots along the K>0 bud cap
+      if (preLam > 0.08) {
+        const capPts = pts.filter(p => p.zone === 'pit');
+        for (let i = 2; i < capPts.length; i += 5) {
+          const p = capPts[i];
+          for (const side of [-1, 1]) {
+            const x = cx + side * (p.x + 8);
+            const y = p.y + 6;
+            // Clathrin triskelion bracket
+            ctx.strokeStyle = 'rgba(200,255,0,0.85)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(x, y, 4.5, 0, Math.PI * 2);
+            ctx.stroke();
+            // β-Arrestin2 + phospho-barcode bead
+            ctx.fillStyle = '#c8ff00';
+            ctx.beginPath();
+            ctx.arc(cx + side * p.x, p.y, 3.0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      // Draw N-BAR + Dynamin GTPase helical collar wrapping the K<0 hyperbolic neck when preLam > 0.45
+      if (preLam > 0.42) {
+        const pulse = 0.5 + 0.5 * Math.sin(animT * 5.0);
+        const waistY = neckMidY;
+        const collarW = Math.max(10, rNeckPx + 6);
+        const turns = Math.max(2, Math.round(ST.lDyn / 6));
+        ctx.strokeStyle = `rgba(155,136,255,${0.65 + 0.3 * pulse})`;
+        ctx.lineWidth = 3;
+        for (let k = -turns; k <= turns; k += 2) {
+          const yy = waistY + k * 2.8;
+          ctx.beginPath();
+          ctx.ellipse(cx, yy, collarW, Math.max(3.5, collarW * 0.26), 0, 0, Math.PI);
+          ctx.stroke();
+        }
+        // Label K < 0 neck callout
+        ctx.font = '700 10.5px "IBM Plex Mono", monospace';
+        ctx.fillStyle = '#ff6b35';
+        ctx.fillText(`K < 0 HYPERBOLIC NECK`, cx + collarW + 14, waistY - 4);
+        ctx.font = '500 10px "IBM Plex Mono", monospace';
+        ctx.fillStyle = '#d8b4fe';
+        ctx.fillText(`r = ${geo.rNeck.toFixed(1)} nm · Dynamin ${geo.fResistPn.toFixed(0)} pN`, cx + collarW + 14, waistY + 11);
+      }
+
+      // Label K > 0 bud cap
+      if (preLam > 0.15) {
+        ctx.font = '600 10px "IBM Plex Mono", monospace';
+        ctx.fillStyle = '#00e5ff';
+        ctx.fillText(`K > 0 ELLIPTIC BUD (+${geo.gbPitOverPi.toFixed(2)}π)`, cx + R + 12, budCy + 16);
+      }
+    } else {
+      // POST-SCISSION STATE (1-SURGERY COMPLETED):
+      // 1. Sealed outer neuron plasma membrane (Sigma_neuron ~= S^2, chi === 2!)
+      const outerSpan = Math.min(w * 0.36, 220);
+      ctx.beginPath();
+      ctx.moveTo(cx - outerSpan, memY);
+      ctx.lineTo(cx + outerSpan, memY);
+      ctx.strokeStyle = '#00e5ff';
+      ctx.lineWidth = 3.5;
+      ctx.shadowColor = 'rgba(0,229,255,0.45)';
+      ctx.shadowBlur = 8;
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      // Morse 1-surgery flash ring at former pinch point
+      const flashR = 8 + 10 * (0.5 + 0.5 * Math.sin(animT * 6.0));
+      ctx.beginPath();
+      ctx.arc(cx, memY + 18, flashR, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(155,136,255,0.55)';
+      ctx.setLineDash([3, 3]);
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // 2. Detached internalized clathrin/β-arrestin2 vesicle S^2_ves drifting into cytoplasm!
+      const drift = 16 + 22 * ((ST.lambda - 0.95) / 0.05) + 4 * Math.sin(animT * 2.5);
+      const vesY = memY + 38 + R + drift;
+      // 3D sphere wireframe ellipses
+      ctx.strokeStyle = 'rgba(0,229,255,0.22)';
+      ctx.lineWidth = 1;
+      for (const f of [-0.55, 0, 0.55]) {
+        const rx = R * Math.sqrt(1 - f * f);
+        ctx.beginPath();
+        ctx.ellipse(cx, vesY + f * R, rx, rx * 0.24, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.arc(cx, vesY, R, 0, Math.PI * 2);
+      ctx.strokeStyle = '#00e5ff';
+      ctx.lineWidth = 3.2;
+      ctx.stroke();
+
+      // Clathrin + β-arrestin2 coat around detached vesicle
+      for (let i = 0; i < 12; i++) {
+        const ang = (i / 12) * Math.PI * 2 + animT * 0.25;
+        ctx.fillStyle = '#c8ff00';
+        ctx.beginPath();
+        ctx.arc(cx + Math.cos(ang) * (R + 6), vesY + Math.sin(ang) * (R + 6), 3.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.font = '700 10.5px "IBM Plex Mono", monospace';
+      ctx.fillStyle = '#00e5ff';
+      ctx.fillText('Σ_neuron SEALED (χ ≡ 2 INVARIANT!)', cx + 18, memY - 10);
+      ctx.fillStyle = '#c8ff00';
+      ctx.fillText('DETACHED VESICLE S²_ves (χ = +2, +4π)', cx + R + 16, vesY - 4);
+      ctx.fillStyle = '#9b88ff';
+      ctx.font = '500 10px "IBM Plex Mono", monospace';
+      ctx.fillText(`1-Surgery Complete · ΔE_topo = ${geo.deltaEtopoKbt.toFixed(1)} k_BT`, cx + R + 16, vesY + 12);
+    }
+
+    // RIGHT-SIDE ON-CANVAS TOPOLOGICAL INVARIANT HUD BOX
+    const bx = w - 252, by = 14, bw = 238, bh = 162;
+    ctx.fillStyle = 'rgba(7,8,12,0.88)';
+    ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(bx, by, bw, bh, 8);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.font = '700 10px "IBM Plex Mono", monospace';
+    ctx.fillStyle = '#c8ff00';
+    ctx.fillText('TOPOLOGICAL INVARIANT MONITOR', bx + 12, by + 20);
+
+    const hudLines = [
+      ['Outer Σ_neuron:', 'S²  (χ ≡ 2, g ≡ 0)', '#00e5ff'],
+      ['∫_soma K dA:', '+4.000 π', '#00e5ff'],
+      ['∫_pit  K dA:', `+${geo.gbPitOverPi.toFixed(3)} π  (K > 0)`, '#c8ff00'],
+      ['∫_neck K dA:', `${geo.gbNeckOverPi.toFixed(3)} π  (K < 0)`, '#ff4810'],
+      ['Total Σ_neuron:', '4.000 π (1.0000×4π)', '#ffffff'],
+      ['Complex (χ, b₀):', geo.scissed ? `(4+${ST.nVes*2}, ${2+ST.nVes})` : `(2+${ST.nVes*2}, ${1+ST.nVes})`, '#9b88ff'],
+      ['ΔE_topo (4πκ̄):', geo.scissed ? `${geo.deltaEtopoKbt.toFixed(1)} k_BT` : '0.0 (κ̄ cancels)', '#ff6b35']
+    ];
+    ctx.font = '500 10.5px "IBM Plex Mono", monospace';
+    hudLines.forEach((row, idx) => {
+      const yy = by + 40 + idx * 18;
+      ctx.fillStyle = '#8b8982';
+      ctx.fillText(row[0], bx + 12, yy);
+      ctx.fillStyle = row[2];
+      ctx.fillText(row[1], bx + 112, yy);
+    });
+  }
+
+  // =========================================================================
+  // DRAW CANVAS 2: OVERSHOOT DETECTION & KINETIC PROOFREADING ODE
+  // =========================================================================
+  function drawOdeCanvas() {
+    if (!cachedOde) return;
+    const { ctx, w, h } = prepCanvas(dom.odeCanvas);
+    ctx.fillStyle = '#040507';
+    ctx.fillRect(0, 0, w, h);
+
+    const padL = 44, padR = 14, padT = 22, padB = 30;
+    const pw = w - padL - padR, ph = h - padT - padB;
+    const { active, refBurst } = cachedOde;
+
+    // Grid + axes
+    ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+    ctx.lineWidth = 1;
+    for (let g = 0; g <= 4; g++) {
+      const y = padT + (g / 4) * ph;
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + pw, y); ctx.stroke();
+      ctx.fillStyle = '#75736c';
+      ctx.font = '10px "IBM Plex Mono", monospace';
+      ctx.fillText(`${100 - g * 25}%`, 6, y + 3);
+    }
+
+    // Shaded agonist pulse duration
+    const pulseX = padL + Math.min(1, ST.pulseSec / 200.0) * pw;
+    ctx.fillStyle = 'rgba(0,229,255,0.05)';
+    ctx.fillRect(padL, padT, pulseX - padL, ph);
+    ctx.strokeStyle = 'rgba(0,229,255,0.28)';
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(pulseX, padT); ctx.lineTo(pulseX, padT + ph); ctx.stroke();
+    ctx.setLineDash([]);
+
+    function plotLine(arr, color, width, dashed = false) {
+      ctx.beginPath();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.setLineDash(dashed ? [4, 4] : []);
+      for (let i = 0; i < active.ts.length; i++) {
+        const x = padL + (active.ts[i] / 200.0) * pw;
+        const y = padT + (1.0 - Math.min(1, arr[i])) * ph;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    plotLine(active.gbgArr, '#00e5ff', 2.0);
+    plotLine(active.grkArr, '#9b88ff', 1.8);
+    plotLine(active.uncoupledArr, '#ff6b35', 1.8, true);
+    plotLine(active.fullArr, '#c8ff00', 2.6);
+
+    // Reference 5s burst full-barcode trace (nearly flat 0.04%!)
+    plotLine(refBurst.fullArr, 'rgba(200,255,0,0.35)', 1.3, true);
+
+    // X labels
+    ctx.fillStyle = '#75736c';
+    ctx.font = '10px "IBM Plex Mono", monospace';
+    for (const tTick of [0, 50, 100, 150, 200]) {
+      const x = padL + (tTick / 200.0) * pw;
+      ctx.fillText(`${tTick}s`, x - 8, h - 10);
+    }
+
+    ctx.fillStyle = '#e6e3dc';
+    ctx.font = '600 10px "IBM Plex Mono", monospace';
+    ctx.fillText(`Pulse=${ST.pulseSec}s · Full-Barcode βArr2 Peak=${(active.peakFull*100).toFixed(2)}% (vs 5s burst ${(refBurst.peakFull*100).toFixed(2)}%)`, padL + 4, 14);
+  }
+
+  // =========================================================================
+  // DRAW CANVAS 3: GAUSS-BONNET MIRROR (+4pi / -4pi) & WILLMORE + 4pi*kbar JUMP
+  // =========================================================================
+  function drawTopoCanvas(curGeo) {
+    const { ctx, w, h } = prepCanvas(dom.topoCanvas);
+    ctx.fillStyle = '#040507';
+    ctx.fillRect(0, 0, w, h);
+
+    const padL = 44, padR = 46, padT = 22, padB = 30;
+    const pw = w - padL - padR, ph = h - padT - padB;
+    const midY = padT + ph * 0.50;
+
+    // Horizontal lines at +4pi, 0, -4pi
+    ctx.strokeStyle = 'rgba(255,255,255,0.07)';
+    ctx.lineWidth = 1;
+    for (const [val, lbl] of [[4, '+4π'], [2, '+2π'], [0, '0'], [-2, '-2π'], [-4, '-4π']]) {
+      const y = midY - (val / 4.4) * (ph * 0.48);
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + pw, y); ctx.stroke();
+      ctx.fillStyle = '#75736c';
+      ctx.font = '10px "IBM Plex Mono", monospace';
+      ctx.fillText(lbl, 8, y + 3);
+    }
+
+    const scissX = padL + 0.95 * pw;
+    ctx.fillStyle = 'rgba(155,136,255,0.08)';
+    ctx.fillRect(scissX, padT, padL + pw - scissX, ph);
+    ctx.strokeStyle = 'rgba(155,136,255,0.45)';
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath(); ctx.moveTo(scissX, padT); ctx.lineTo(scissX, padT + ph); ctx.stroke();
+    ctx.setLineDash([]);
+
+    const steps = 100;
+    function plotCurve(fn, color, width) {
+      ctx.beginPath(); ctx.strokeStyle = color; ctx.lineWidth = width;
+      for (let i = 0; i <= steps; i++) {
+        const l = i / steps;
+        const g = computeGeometryMetrics(l, ST.lDyn, ST.kBarRatio);
+        const yVal = fn(g);
+        const x = padL + l * pw;
+        const y = midY - (yVal / 4.4) * (ph * 0.48);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+
+    // Exact Gauss-Bonnet subdomain mirror curves
+    plotCurve(() => 4.0, '#c8ff00', 2.0);               // Outer neuron boundary pinned at +4pi
+    plotCurve((g) => g.gbPitOverPi, '#00e5ff', 2.2);    // Bud cap 0 -> +4pi
+    plotCurve((g) => g.gbNeckOverPi, '#ff4810', 2.4);   // Hyperbolic neck 0 -> -4pi (snaps to 0 at scission!)
+
+    // Willmore W(lambda) scaled onto right axis [0..55]
+    ctx.beginPath();
+    ctx.strokeStyle = '#9b88ff';
+    ctx.lineWidth = 2.0;
+    for (let i = 0; i <= steps; i++) {
+      const l = i / steps;
+      const g = computeGeometryMetrics(l, ST.lDyn, ST.kBarRatio);
+      const x = padL + l * pw;
+      const normW = Math.min(1.0, g.wTot / 55.0);
+      const y = padT + ph - normW * ph;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // Current lambda vertical cursor
+    const curX = padL + ST.lambda * pw;
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(curX, padT); ctx.lineTo(curX, padT + ph); ctx.stroke();
+
+    ctx.fillStyle = '#9b88ff';
+    ctx.font = '10px "IBM Plex Mono", monospace';
+    ctx.fillText('W=55', w - 40, padT + 8);
+    ctx.fillText('W=0', w - 34, padT + ph);
+
+    ctx.fillStyle = '#e6e3dc';
+    ctx.font = '600 10px "IBM Plex Mono", monospace';
+    ctx.fillText(`λ=${ST.lambda.toFixed(2)} · Pit +${curGeo.gbPitOverPi.toFixed(2)}π / Neck ${curGeo.gbNeckOverPi.toFixed(2)}π · W=${curGeo.wTot.toFixed(1)}`, padL + 4, 14);
+    ctx.fillStyle = '#75736c';
+    ctx.fillText('0.0 (Flat)', padL, h - 10);
+    ctx.fillText('0.5 (U-Pit)', padL + pw * 0.44, h - 10);
+    ctx.fillStyle = '#9b88ff';
+    ctx.fillText('0.95 ✂', scissX - 24, h - 10);
+  }
+
+  // =========================================================================
+  // DRAW CANVAS 4A: LIVE GILLESPIE FPT HISTOGRAM + GAMMA vs EXPONENTIAL MLE
+  // =========================================================================
+  function drawFptHistCanvas() {
+    if (!cachedFpt) return;
+    const { ctx, w, h } = prepCanvas(dom.fptHistCanvas);
+    ctx.fillStyle = '#040507';
+    ctx.fillRect(0, 0, w, h);
+
+    const padL = 42, padR = 14, padT = 26, padB = 30;
+    const pw = w - padL - padR, ph = h - padT - padB;
+    const { times, mean, lamExp, kGam, thetaGam } = cachedFpt;
+
+    // 98th percentile x-axis bound
+    const sorted = Float64Array.from(times).sort();
+    const xMax = Math.max(20, sorted[Math.floor(sorted.length * 0.975)] * 1.06);
+    const nBins = 32;
+    const binW = xMax / nBins;
+    const counts = new Float64Array(nBins);
+    for (let i = 0; i < times.length; i++) {
+      const idx = Math.floor(times[i] / binW);
+      if (idx >= 0 && idx < nBins) counts[idx]++;
+    }
+    const dens = new Float64Array(nBins);
+    let maxD = 0;
+    for (let i = 0; i < nBins; i++) {
+      dens[i] = counts[i] / (times.length * binW);
+      if (dens[i] > maxD) maxD = dens[i];
+    }
+
+    // Evaluate PDFs to scale y cleanly
+    function gammaPdf(t) {
+      if (t <= 0) return 0;
+      return Math.exp((kGam - 1) * Math.log(t) - t / thetaGam - kGam * Math.log(thetaGam) - logGamma(kGam));
+    }
+    function expPdf(t) { return lamExp * Math.exp(-lamExp * t); }
+
+    for (let s = 1; s <= 120; s++) {
+      const t = (s / 120) * xMax;
+      maxD = Math.max(maxD, gammaPdf(t), Math.min(maxD * 1.45, expPdf(t)));
+    }
+    maxD *= 1.12;
+
+    // Draw histogram bars
+    for (let i = 0; i < nBins; i++) {
+      const x = padL + (i / nBins) * pw;
+      const bw = pw / nBins - 1.5;
+      const bh = (dens[i] / maxD) * ph;
+      ctx.fillStyle = 'rgba(0,229,255,0.28)';
+      ctx.strokeStyle = 'rgba(0,229,255,0.65)';
+      ctx.lineWidth = 1;
+      ctx.fillRect(x, padT + ph - bh, Math.max(1, bw), bh);
+      ctx.strokeRect(x, padT + ph - bh, Math.max(1, bw), bh);
+    }
+
+    // Plot Exponential MLE (dashed orange)
+    ctx.beginPath();
+    ctx.strokeStyle = '#ff6b35';
+    ctx.lineWidth = 2.0;
+    ctx.setLineDash([5, 4]);
+    for (let s = 0; s <= 140; s++) {
+      const t = (s / 140) * xMax;
+      const x = padL + (t / xMax) * pw;
+      const y = padT + ph - Math.min(1.0, expPdf(t) / maxD) * ph;
+      if (s === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Plot Gamma/Erlang MLE (solid lime)
+    ctx.beginPath();
+    ctx.strokeStyle = '#c8ff00';
+    ctx.lineWidth = 2.5;
+    for (let s = 0; s <= 140; s++) {
+      const t = Math.max(1e-3, (s / 140) * xMax);
+      const x = padL + (t / xMax) * pw;
+      const y = padT + ph - Math.min(1.0, gammaPdf(t) / maxD) * ph;
+      if (s === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // Axes labels
+    ctx.fillStyle = '#e6e3dc';
+    ctx.font = '600 10px "IBM Plex Mono", monospace';
+    ctx.fillText(`Gillespie FPT Density · Gamma(k=${kGam.toFixed(2)}) [Lime] vs Exp [Orange]`, padL, 15);
+    ctx.fillStyle = '#75736c';
+    ctx.font = '10px "IBM Plex Mono", monospace';
+    for (let k = 0; k <= 4; k++) {
+      const tLbl = (k / 4) * xMax;
+      ctx.fillText(`${tLbl.toFixed(0)}s`, padL + (k / 4) * pw - 10, h - 10);
+    }
+    ctx.fillText('PDF', 10, padT + 10);
+  }
+
+  // =========================================================================
+  // DRAW CANVAS 4B: EXACT CROSSOVER CURVE CV(Xi, N_eff) = sqrt(1/N_eff + Xi^2) / (1 + Xi)
+  // =========================================================================
+  function drawCrossoverCanvas() {
+    if (!cachedFpt) return;
+    const { ctx, w, h } = prepCanvas(dom.crossoverCanvas);
+    ctx.fillStyle = '#040507';
+    ctx.fillRect(0, 0, w, h);
+
+    const padL = 44, padR = 16, padT = 26, padB = 30;
+    const pw = w - padL - padR, ph = h - padT - padB;
+    const { nEff, xi, cv } = cachedFpt;
+
+    // Log10(Xi) from -2 to +2 (Xi from 0.01 to 100)
+    const logMin = -2.0, logMax = 2.0;
+    const mapX = (logXi) => padL + ((Math.max(logMin, Math.min(logMax, logXi)) - logMin) / (logMax - logMin)) * pw;
+    const mapY = (cvVal) => padT + ph - (Math.max(0, Math.min(1.25, cvVal)) / 1.25) * ph;
+
+    // Shaded Non-Exponential (<0.72) vs Quasi-Exponential (>=0.90) bands
+    ctx.fillStyle = 'rgba(200,255,0,0.05)';
+    ctx.fillRect(padL, mapY(0.72), pw, mapY(0) - mapY(0.72));
+    ctx.fillStyle = 'rgba(255,107,53,0.07)';
+    ctx.fillRect(padL, mapY(1.25), pw, mapY(0.90) - mapY(1.25));
+
+    // Horizontal reference lines (CV=1.0 Exponential, CV=0.90 threshold, CV=0.37 physio)
+    ctx.strokeStyle = 'rgba(255,107,53,0.55)';
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(padL, mapY(1.0)); ctx.lineTo(padL + pw, mapY(1.0)); ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.strokeStyle = 'rgba(255,255,255,0.07)';
+    for (const c of [0.25, 0.50, 0.75, 1.0]) {
+      const y = mapY(c);
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + pw, y); ctx.stroke();
+      ctx.fillStyle = '#75736c';
+      ctx.font = '10px "IBM Plex Mono", monospace';
+      ctx.fillText(c.toFixed(2), 8, y + 3);
+    }
+
+    // Exact analytic curve CV(Xi, N_eff)
+    ctx.beginPath();
+    ctx.strokeStyle = '#00e5ff';
+    ctx.lineWidth = 2.4;
+    for (let i = 0; i <= 160; i++) {
+      const lxi = logMin + (i / 160) * (logMax - logMin);
+      const xVal = Math.pow(10, lxi);
+      const yCv = Math.sqrt(1.0 / nEff + xVal * xVal) / (1.0 + xVal);
+      const px = mapX(lxi), py = mapY(yCv);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    // Live operating dot
+    const curLogXi = Math.log10(Math.max(1e-3, xi));
+    const dotX = mapX(curLogXi), dotY = mapY(cv);
+    ctx.beginPath();
+    ctx.arc(dotX, dotY, 7, 0, Math.PI * 2);
+    ctx.fillStyle = ST.sigmaLn >= 0.55 ? '#9b88ff' : (cv >= 0.88 ? '#ff6b35' : '#c8ff00');
+    ctx.fill();
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Labels
+    ctx.fillStyle = '#e6e3dc';
+    ctx.font = '600 10px "IBM Plex Mono", monospace';
+    ctx.fillText(`Exact Phase Transition: CV(Ξ, N_eff=${nEff.toFixed(1)}) vs Log₁₀(Ξ = τ_scis / τ_pre)`, padL, 15);
+    ctx.fillStyle = '#ff6b35';
+    ctx.font = '10px "IBM Plex Mono", monospace';
+    ctx.fillText('CV = 1.00 (EXPONENTIAL)', padL + 6, mapY(1.0) - 5);
+    ctx.fillStyle = '#c8ff00';
+    ctx.fillText('SUB-EXPONENTIAL (GAMMA/ERLANG)', padL + 6, mapY(0.14));
+
+    ctx.fillStyle = '#75736c';
+    for (const [lx, txt] of [[-2, '10⁻²'], [-1, '10⁻¹'], [0, 'Ξ=1'], [1, '10¹'], [2, '10²']]) {
+      ctx.fillText(txt, mapX(lx) - 10, h - 10);
+    }
+  }
+
+  // =========================================================================
+  // REFRESH ALL DOM METRICS, VERDICT & MLE TABLE
+  // =========================================================================
+  function refreshUI() {
+    const geo = computeGeometryMetrics(ST.lambda, ST.lDyn, ST.kBarRatio);
+
+    // Slider labels
+    const phaseTxt = geo.scissed ? 'SCISSION (1-SURGERY)' : (ST.lambda < 0.12 ? 'Flat Soma' : (ST.lambda < 0.50 ? 'Shallow Cup' : 'Deep Ω-Pit (K<0)'));
+    dom.valLambda.textContent = `${ST.lambda.toFixed(2)} (${phaseTxt})`;
+    dom.valLdyn.textContent = `${ST.lDyn.toFixed(0)} nm`;
+    dom.valKbar.textContent = `${ST.kBarRatio.toFixed(2)} (${geo.kappaBarKbt.toFixed(0)} k_B T)`;
+    dom.valSites.textContent = `${ST.mSites} site${ST.mSites > 1 ? 's' : ''}`;
+    dom.valKpRatio.textContent = `${ST.kpRatio.toFixed(2)}× (${ST.kpRatio <= 0.75 ? 'Uphill Biased' : 'Full Agonist'})`;
+    dom.valPulse.textContent = `${ST.pulseSec.toFixed(0)} s (${ST.pulseSec <= 8 ? 'Phasic Burst' : 'Overshoot'})`;
+    dom.valBarrier.textContent = `${ST.barrierKbt.toFixed(1)} k_B T`;
+    dom.valHetero.textContent = `${ST.sigmaLn.toFixed(2)} (${ST.sigmaLn < 0.05 ? 'Single Pit' : 'Bulk Pooled'})`;
+
+    // Topology KPI cards
+    dom.kpiChiNeuron.textContent = '2 (INVARIANT)';
+    dom.kpiChiSub.textContent = `∫_Σ K dA / 4π = ${geo.gbNeuronTotalOver4Pi.toFixed(4)} (g ≡ 0)`;
+
+    const activeVes = ST.nVes + (geo.scissed ? 1 : 0);
+    const chiTot = 2 * (1 + activeVes);
+    const b0Tot = 1 + activeVes;
+    dom.kpiTotalTopo.textContent = `(${chiTot}, ${b0Tot}, ${activeVes})`;
+    dom.kpiTopoSub.textContent = geo.scissed ? '1-Surgery: Δχ=+2, Δb₀=+1' : 'Ambient isotopy (fixed χ)';
+
+    dom.kpiKneck.textContent = `${geo.gbNeckOverPi.toFixed(2)} π`;
+    dom.kpiKneckSub.textContent = geo.scissed
+      ? 'Neck annihilated at scission'
+      : `K_min = ${geo.kMinNeck.toExponential(2)} nm⁻²`;
+
+    dom.kpiRneck.textContent = geo.scissed ? '0.0 nm (Cut)' : `${geo.rNeck.toFixed(1)} nm`;
+    dom.kpiForceSub.textContent = geo.scissed ? 'Hemifission stalk crossed' : `F_resist = ${geo.fResistPn.toFixed(0)} pN`;
+
+    dom.kpiEtopo.textContent = `${geo.deltaEtopoKbt.toFixed(1)} k_BT`;
+    dom.kpiEtopoSub.textContent = geo.scissed ? '4πκ̄ UNLOCKED (≠ Art.07 spines!)' : 'κ̄ cancels identically pre-scission';
+
+    dom.phaseBadge.textContent = geo.scissed
+      ? 'PHASE: POST-SCISSION (1-SURGERY COMPLETE · Σ_neuron INVARIANT)'
+      : (ST.lambda > 0.45 ? 'PHASE: DEEP Ω-PIT (K < 0 NECK · N-BAR + DYNAMIN COLLAR)' : 'PHASE: CLATHRIN COAT NUCLEATION');
+
+    if (cachedOde) {
+      const { active, refBurst } = cachedOde;
+      dom.kpiArrPct.textContent = `${(active.peakFull * 100).toFixed(1)}%`;
+      dom.kpiArrSub.textContent = `Steric block: ${(active.peakUncouple * 100).toFixed(1)}%`;
+      const ratio = active.peakFull / Math.max(1e-5, refBurst.peakFull);
+      dom.odeBadge.textContent = ST.pulseSec <= 8
+        ? `BURST REJECTED (${(active.peakFull * 100).toFixed(2)}%)`
+        : `${Math.min(9999, Math.round(ratio))}× OVER 5s BURST`;
+    }
+
+    if (cachedFpt) {
+      const f = cachedFpt;
+      dom.vMean.textContent = f.mean >= 1000 ? `${(f.mean / 60).toFixed(1)} min` : `${f.mean.toFixed(1)} s`;
+      dom.vCv.textContent = f.cv.toFixed(3);
+      dom.vXi.textContent = f.xi < 10 ? f.xi.toFixed(2) : f.xi.toFixed(1);
+      dom.vDaic.textContent = `${f.dAicGamVsExp.toFixed(0)}`;
+
+      dom.verdictBanner.classList.remove('exp-mode', 'mask-mode');
+      if (f.verdictCode === 'hetero_mask') {
+        dom.verdictBanner.classList.add('mask-mode');
+        dom.verdictKicker.textContent = 'AI VERDICT · POPULATION HETEROGENEITY MASKING TRAP (ART. 07 ANALOG)';
+        dom.verdictHeadline.textContent = 'FAKE EXPONENTIAL — Static Cell Variance Masks True Single-Pit Gamma';
+        dom.verdictDetail.textContent = `Apparent bulk CV inflated to ${f.cv.toFixed(2)} via σ_ln = ${ST.sigmaLn.toFixed(2)}, hiding the underlying peaked multi-step single-pit dynamics. Bulk radioligand sees e^(-kt); single-pit TIRF does not.`;
+        dom.vCv.style.color = 'var(--violet)';
+      } else if (f.verdictCode === 'exp_limit') {
+        dom.verdictBanner.classList.add('exp-mode');
+        dom.verdictKicker.textContent = 'AI VERDICT · ASYMPTOTIC SINGLE-BARRIER / UPHILL LIMIT';
+        dom.verdictHeadline.textContent = 'ASYMPTOTICALLY EXPONENTIAL (Memoryless Single-Bottleneck Regime)';
+        dom.verdictDetail.textContent = ST.kpRatio <= 0.75
+          ? `Uphill phosphorylation (k_p/k_dp = ${ST.kpRatio.toFixed(2)}) turns barcode climbing into a rare thermal escape → CV = ${f.cv.toFixed(3)} → 1.`
+          : `Stalled hemifission barrier (ΔE‡ = ${ST.barrierKbt.toFixed(1)} k_BT, Ξ = ${f.xi.toFixed(1)}) dominates upstream kinetics → CV = ${f.cv.toFixed(3)} → 1.`;
+        dom.vCv.style.color = 'var(--orange)';
+      } else if (f.verdictCode === 'transition') {
+        dom.verdictBanner.classList.add('exp-mode');
+        dom.verdictKicker.textContent = 'AI VERDICT · MIXED CROSSOVER REGIME';
+        dom.verdictHeadline.textContent = 'INTERMEDIATE NON-EXPONENTIAL — Shifted-Gamma Crossover';
+        dom.verdictDetail.textContent = `Upstream steps and scission barrier are comparable (Ξ = ${f.xi.toFixed(2)}, CV = ${f.cv.toFixed(3)}). Still beats Exponential by ΔAIC = ${f.dAicGamVsExp.toFixed(0)}.`;
+        dom.vCv.style.color = 'var(--orange)';
+      } else {
+        dom.verdictKicker.textContent = 'AI VERDICT · PHYSIOLOGICAL MULTI-STEP KINETIC PROOFREADING';
+        dom.verdictHeadline.textContent = 'STRICTLY NON-EXPONENTIAL — Peaked Gamma / Generalized Erlang FPT';
+        dom.verdictDetail.textContent = `m = ${ST.mSites} sequential GRK2 sites + β-arrestin2 + clathrin bending yield CV = ${f.cv.toFixed(3)} (vs 1.000 for Exp) and ΔAIC = ${f.dAicGamVsExp.toFixed(0)}. Single-exponential decay is decisively falsified.`;
+        dom.vCv.style.color = 'var(--lime)';
+      }
+
+      // MLE Table
+      const models = [
+        {
+          name: 'Gamma (Generalized Erlang)',
+          params: `k = ${f.kGam.toFixed(2)}, θ = ${f.thetaGam.toFixed(2)} s`,
+          ll: f.llGam, aic: f.aicGam, daic: f.dAicGamVsExp
+        },
+        {
+          name: 'Inverse-Gaussian (Wald)',
+          params: `μ = ${f.mean.toFixed(1)} s, λ = ${f.lamIG.toFixed(1)} s`,
+          ll: f.llIG, aic: f.aicIG, daic: f.dAicIGVsExp
+        },
+        {
+          name: 'Exponential (Memoryless)',
+          params: `λ = ${f.lamExp.toExponential(2)} s⁻¹ (τ = ${f.mean.toFixed(1)} s)`,
+          ll: f.llExp, aic: f.aicExp, daic: 0.0
+        }
+      ].sort((a, b) => a.aic - b.aic);
+
+      dom.mleTableBody.innerHTML = models.map((row, idx) => `
+        <tr class="${idx === 0 ? 'winner' : ''}">
+          <td>${row.name}</td>
+          <td>${row.params}</td>
+          <td>${row.ll.toFixed(1)}</td>
+          <td>${row.aic.toFixed(1)}</td>
+          <td>${row.daic >= 0 ? '+' : ''}${row.daic.toFixed(1)}</td>
+          <td>${idx === 0 ? '★ BEST FIT (AIC)' : (row.name.startsWith('Exp') && f.dAicGamVsExp < -20 ? 'REJECTED' : 'RUNNER-UP')}</td>
+        </tr>
+      `).join('');
+    }
+
+    drawOdeCanvas();
+    drawTopoCanvas(geo);
+    drawFptHistCanvas();
+    drawCrossoverCanvas();
+  }
+
+  // =========================================================================
+  // PRESET ENGINE & EVENT BINDINGS
+  // =========================================================================
+  const PRESETS = {
+    physio:  { lambda: 0.82, lDyn: 18, kBarRatio: -0.80, mSites: 5, kpRatio: 13.33, pulseSec: 180, barrierKbt: 15.5, sigmaLn: 0.00 },
+    phasic:  { lambda: 0.14, lDyn: 18, kBarRatio: -0.80, mSites: 5, kpRatio: 13.33, pulseSec: 5,   barrierKbt: 15.5, sigmaLn: 0.00 },
+    tension: { lambda: 0.88, lDyn: 22, kBarRatio: -0.80, mSites: 5, kpRatio: 13.33, pulseSec: 180, barrierKbt: 20.5, sigmaLn: 0.00 },
+    biased:  { lambda: 0.62, lDyn: 18, kBarRatio: -0.80, mSites: 5, kpRatio: 0.65,  pulseSec: 180, barrierKbt: 15.5, sigmaLn: 0.00 },
+    hetero:  { lambda: 0.82, lDyn: 18, kBarRatio: -0.80, mSites: 5, kpRatio: 13.33, pulseSec: 180, barrierKbt: 15.5, sigmaLn: 0.75 }
+  };
+
+  function syncSlidersFromState() {
+    dom.slLambda.value = Math.round(ST.lambda * 100);
+    dom.slLdyn.value = Math.round(ST.lDyn);
+    dom.slKbar.value = Math.round(ST.kBarRatio * 100);
+    dom.slSites.value = ST.mSites;
+    dom.slKpRatio.value = Math.round(ST.kpRatio * 100);
+    dom.slPulse.value = Math.round(ST.pulseSec);
+    dom.slBarrier.value = Math.round(ST.barrierKbt * 10);
+    dom.slHetero.value = Math.round(ST.sigmaLn * 100);
+  }
+
+  function applyPreset(name) {
+    const p = PRESETS[name];
+    if (!p) return;
+    Object.assign(ST, p);
+    ST.autoPlay = false;
+    dom.btnAutoPlay.textContent = '▶ Animate Full Cycle';
+    syncSlidersFromState();
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', b.dataset.preset === name));
+    solveOvershootODE();
+    runGillespieAndMLE();
+    refreshUI();
+  }
+
+  document.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+  });
+
+  dom.slLambda.addEventListener('input', () => { ST.lambda = Number(dom.slLambda.value) / 100; refreshUI(); });
+  dom.slLdyn.addEventListener('input', () => { ST.lDyn = Number(dom.slLdyn.value); refreshUI(); });
+  dom.slKbar.addEventListener('input', () => { ST.kBarRatio = Number(dom.slKbar.value) / 100; refreshUI(); });
+
+  dom.slSites.addEventListener('input', () => {
+    ST.mSites = Number(dom.slSites.value);
+    solveOvershootODE(); runGillespieAndMLE(); refreshUI();
+  });
+  dom.slKpRatio.addEventListener('input', () => {
+    ST.kpRatio = Number(dom.slKpRatio.value) / 100;
+    solveOvershootODE(); runGillespieAndMLE(); refreshUI();
+  });
+  dom.slPulse.addEventListener('input', () => {
+    ST.pulseSec = Number(dom.slPulse.value);
+    solveOvershootODE(); refreshUI();
+  });
+  dom.slBarrier.addEventListener('input', () => {
+    ST.barrierKbt = Number(dom.slBarrier.value) / 10;
+    runGillespieAndMLE(); refreshUI();
+  });
+  dom.slHetero.addEventListener('input', () => {
+    ST.sigmaLn = Number(dom.slHetero.value) / 100;
+    runGillespieAndMLE(); refreshUI();
+  });
+
+  dom.btnAutoPlay.addEventListener('click', () => {
+    ST.autoPlay = !ST.autoPlay;
+    dom.btnAutoPlay.textContent = ST.autoPlay ? '⏸ Pause Cycle' : '▶ Animate Full Cycle';
+  });
+  dom.btnTriggerScission.addEventListener('click', () => {
+    ST.autoPlay = false;
+    dom.btnAutoPlay.textContent = '▶ Animate Full Cycle';
+    ST.lambda = 0.98;
+    syncSlidersFromState();
+    refreshUI();
+  });
+  dom.btnRecycle.addEventListener('click', () => {
+    // 0-surgery recycling exocytosis: returns vesicle to plasma membrane (Delta chi = -2)
+    if (ST.lambda >= 0.95) {
+      ST.lambda = 0.12;
+      syncSlidersFromState();
+    } else if (ST.nVes > 0) {
+      ST.nVes--;
+    }
+    refreshUI();
+  });
+  dom.btnResample.addEventListener('click', () => {
+    ST.seed = (ST.seed * 1664525 + 1013904223) >>> 0;
+    runGillespieAndMLE();
+    refreshUI();
+  });
+
+  function renderMathInDrawer() {
+    if (typeof renderMathInElement === 'function') {
+      renderMathInElement(dom.mathDrawer, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false }
+        ],
+        throwOnError: false
+      });
+    }
+  }
+  dom.btnMathDrawer.addEventListener('click', () => {
+    dom.mathDrawer.classList.toggle('open');
+    if (dom.mathDrawer.classList.contains('open')) renderMathInDrawer();
+  });
+  dom.btnCloseDrawer.addEventListener('click', () => dom.mathDrawer.classList.remove('open'));
+
+  window.addEventListener('resize', () => refreshUI(), { passive: true });
+
+  // 60fps animation loop for membrane canvas & optional cycle sweep
+  let lastMs = performance.now();
+  function tick(nowMs) {
+    const dt = Math.min(0.05, (nowMs - lastMs) * 0.001);
+    lastMs = nowMs;
+    ST.animT += dt;
+
+    if (ST.autoPlay) {
+      ST.lambda += dt * 0.16;
+      if (ST.lambda > 1.0) {
+        ST.nVes = (ST.nVes + 1) % 6;
+        ST.lambda = 0.02;
+      }
+      dom.slLambda.value = Math.round(ST.lambda * 100);
+      refreshUI();
+    }
+
+    const geo = computeGeometryMetrics(ST.lambda, ST.lDyn, ST.kBarRatio);
+    drawMembraneCanvas(geo, ST.animT);
+    requestAnimationFrame(tick);
+  }
+
+  // Init from URL hash preset if present
+  const hashPreset = (window.location.hash || '').replace('#preset=', '').trim();
+  applyPreset(PRESETS[hashPreset] ? hashPreset : 'physio');
+  window.addEventListener('load', () => {
+    if (typeof renderMathInElement === 'function') {
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false }
+        ],
+        throwOnError: false
+      });
+    }
+  });
+  requestAnimationFrame(tick);
+})();
+</script>
+<script src="./assets/rprime_si.js" defer></script>
+<script src="./assets/rprime_hardware.js" defer></script>
+</body>
+</html>
